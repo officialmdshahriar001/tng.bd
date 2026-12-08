@@ -1,5 +1,1 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import { Header, Footer } from "@/components/Shell";
-export const metadata: Metadata={title:"TNG GROUP BD — Building Businesses. Connecting Technology.",description:"TNG GROUP BD — the businesses, the technology connecting them, and the governance system keeping them accountable.",metadataBase:new URL("https://tng.bd")};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/>{children}<Footer/></body></html>}
+import type { Metadata } from "next"; import "./globals.css"; export const metadata:Metadata={metadataBase:new URL("https://tng.bd"),title:{default:"TNG GROUP BD",template:"%s | TNG GROUP BD"},description:"A Bangladesh-focused technology-enabled business ecosystem across commerce, technology, AI, creativity and disciplined corporate governance.",alternates:{canonical:"https://tng.bd"},robots:{index:true,follow:true}}; export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
