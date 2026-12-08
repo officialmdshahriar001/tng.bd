@@ -1,1 +1,47 @@
-import type { Metadata } from "next"; import "./globals.css"; export const metadata:Metadata={metadataBase:new URL("https://tng.bd"),title:{default:"TNG GROUP BD",template:"%s | TNG GROUP BD"},description:"A Bangladesh-focused technology-enabled business ecosystem across commerce, technology, AI, creativity and disciplined corporate governance.",alternates:{canonical:"https://tng.bd"},robots:{index:true,follow:true}}; export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
+import type { Metadata } from "next";
+import { Analytics } from "@/components/Analytics";
+import { Footer, Header } from "@/components/Shell";
+import { groupPositioning, origin } from "@/lib/content";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(origin),
+  title: { default: "TNG GROUP BD", template: "%s | TNG GROUP BD" },
+  description: groupPositioning,
+  icons: { icon: "/site-icon.png" },
+  robots:
+    process.env.VERCEL_ENV === "preview"
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
+};
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "TNG GROUP BD",
+              url: origin,
+              description: groupPositioning,
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+        <Analytics />
+        <Header />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}

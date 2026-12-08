@@ -1,2 +1,14 @@
 import Link from "next/link";
-export default function NotFound(){return <main><section className="page-hero"><p className="eyebrow">404</p><h1>Page not found.</h1><p className="lead">The requested TNG GROUP BD page does not exist.</p><Link className="btn primary" href="/">Return home</Link></section></main>}
+import { PageIntro } from "@/components/Pages";
+export default function NotFound() {
+  return (
+    <main id="main" className="wrap detail">
+      <PageIntro label="404" title="Page not found.">
+        This page is unavailable. You can return to the group overview.
+      </PageIntro>
+      <Link className="button accent" href="/">
+        Return home
+      </Link>
+    </main>
+  );
+}

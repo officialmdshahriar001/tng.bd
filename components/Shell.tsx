@@ -1,4 +1,73 @@
 "use client";
 import Link from "next/link";
-export function Header(){return <header className="site-header"><Link href="/" className="wordmark"><span>TNG</span><b>GROUP BD</b></Link><nav><Link href="/#portfolio">Portfolio</Link><Link href="/profile">Group Profile</Link><Link href="/ventures">Ventures</Link><Link href="/updates">Updates</Link><Link href="/dashboard">Dashboard</Link></nav><Link href="/profile" className="header-cta">Corporate Profile</Link></header>}
-export function Footer(){return <footer className="footer"><div><div className="wordmark footer-mark"><span>TNG</span><b>GROUP BD</b></div><p>One ecosystem. Multiple capabilities. Disciplined governance.</p></div><div className="footer-links"><Link href="/profile">Profile</Link><Link href="/ventures">Ventures</Link><Link href="/dashboard">Content Dashboard</Link></div><div className="footer-bottom">© {new Date().getFullYear()} TNG GROUP BD. Corporate information is maintained under evidence discipline.</div></footer>}
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { navigation } from "@/lib/content";
+
+export function Header() {
+  const path = usePathname().replace(/\/$/, "") || "/";
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="header">
+      <div className="wrap header-inner">
+        <Link className="site-name" href="/" onClick={() => setOpen(false)}>
+          TNG GROUP <span>BD</span>
+        </Link>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}{" "}
+          <span aria-hidden="true">{open ? "×" : "☰"}</span>
+        </button>
+        <nav
+          id="site-nav"
+          className={open ? "nav open" : "nav"}
+          aria-label="Main navigation"
+        >
+          {navigation.map(([label, href]) => (
+            <Link
+              className={
+                href === "/corporate-profile" ? "nav-profile" : undefined
+              }
+              href={href}
+              key={href}
+              onClick={() => setOpen(false)}
+              aria-current={
+                path === href ||
+                (href === "/portfolio" &&
+                  (path.startsWith("/brands/") ||
+                    path.startsWith("/portfolio/")))
+                  ? "page"
+                  : undefined
+              }
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+export function Footer() {
+  return (
+    <footer>
+      <div className="wrap footer-inner">
+        <div>
+          <Link className="site-name" href="/">
+            TNG GROUP <span>BD</span>
+          </Link>
+          <p>TNG BD LTD · Bangladesh</p>
+        </div>
+        <div className="footer-links">
+          <Link href="/corporate-profile">Corporate Profile</Link>
+          <Link href="/contact">Contact</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

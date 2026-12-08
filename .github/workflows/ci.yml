@@ -1,7 +1,7 @@
 name: TNG GROUP BD CI
 on:
   push:
-    branches: [main, rebuild/tng-group-bd]
+    branches: [main, rebuild/tng-corporate-site-v2]
   pull_request:
     branches: [main]
 permissions:
@@ -14,5 +14,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
       - run: npm run build

@@ -1,0 +1,47 @@
+import Link from "next/link";
+import { brands, portfolioPath } from "@/lib/content";
+const tiers = [
+  { name: "Operating business", slugs: ["tech-and-gear"] },
+  { name: "Technology backbone", slugs: ["tng-os", "tng-ait-bd"] },
+  {
+    name: "Lifestyle and future ventures",
+    slugs: ["tng-outfits", "tng-music", "tng-artlab", "tng-foods"],
+  },
+  { name: "Strategic arm", slugs: ["tng-ventures"] },
+];
+export function Ecosystem() {
+  return (
+    <section aria-label="Clickable ecosystem map" className="map-groups">
+      <div className="map-tier">
+        <h3>Group identity</h3>
+        <div>
+          <Link href="/corporate-profile">TNG GROUP BD</Link>
+          <span className="asset-placeholder">Logo pending</span>
+        </div>
+      </div>
+      <div className="map-tier">
+        <h3>Corporate foundation</h3>
+        <div>
+          <a href="#foundation">TNG BD LTD</a>
+          <span className="asset-placeholder">Logo pending</span>
+        </div>
+      </div>
+      {tiers.map((t) => (
+        <div key={t.name} className="map-tier">
+          <h3>{t.name}</h3>
+          <div>
+            {t.slugs.map((slug) => {
+              const b = brands.find((x) => x.slug === slug)!;
+              return (
+                <Link key={slug} href={portfolioPath(slug)}>
+                  {b.name}
+                  <small>{b.status}</small>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}

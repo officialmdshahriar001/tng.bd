@@ -1,15 +1,86 @@
-export type Brand = { slug:string; name:string; status:string; tagline:string; role:string; description:string; capabilities:string[]; color:string; logoUrl?:string; };
-export const corporateProfileUrl = "https://media.base44.com/files/public/6b0f2e62781841a393c1d287/271999d210a8d311f9471c6712c96c3d_TNG_GROUP_BD_Corporate_Profile.pdf";
-export const referenceLogoUrl = "https://media.base44.com/images/public/6b0f2e62781841a393c1d287/2cf1278756efc3b3ecdbcff48c6e9800_Picsart_25-04-26_01-10-33-810.jpg";
-export const brands: Brand[] = [
-{name:"TECH & GEAR",slug:"tech-and-gear",status:"OPERATING",tagline:"Where Style Meets Innovation",role:"Operating commercial foundation",description:"Consumer electronics retail and technology services across physical and digital commerce.",capabilities:["Consumer electronics","Accessories","Mobile repair","Exchange / trade-in","Tech consulting","Online & physical retail"],color:"#004D26",logoUrl:referenceLogoUrl},
-{name:"TNG OS",slug:"tng-os",status:"IN DEVELOPMENT",tagline:"The shared digital operating backbone",role:"Technology backbone",description:"A developing operating system for business operations, automation, AI orchestration and governance.",capabilities:["Business operations","Automation","AI orchestration","Commerce systems","Digital workflows","Governance"],color:"#00FF66"},
-{name:"TNG AIT BD",slug:"tng-ait-bd",status:"IN DEVELOPMENT",tagline:"Responsible AI & workflow automation",role:"Technology capability",description:"A developing technology division focused on responsible AI, workflow automation and enterprise solutions.",capabilities:["AI systems","Workflow automation","Enterprise solutions","Systems integration","Responsible AI"],color:"#00FF66"},
-{name:"TNG OUTFITS",slug:"tng-outfits",status:"IN DEVELOPMENT",tagline:"Dress Your Ambition.",role:"Fashion & lifestyle",description:"A developing apparel and lifestyle brand built around modern identity and ambition.",capabilities:["Apparel","Fashion","Lifestyle","E-commerce","Brand development"],color:"#90C010"},
-{name:"TNG MUSIC",slug:"tng-music",status:"PLANNED",tagline:"Music, artists & creative sound",role:"Creative vertical",description:"A planned creative platform for music, artists, events and original sound.",capabilities:["Music production","Artists","Events","Digital music","Creative sound"],color:"#90C010"},
-{name:"TNG ARTLAB",slug:"tng-artlab",status:"PLANNED",tagline:"Creative studio & digital content",role:"Creative vertical",description:"A planned creative lab for design, branding, media and digital content.",capabilities:["Design","Branding","Content","Digital media","Creative studio"],color:"#90C010"},
-{name:"TNG FOODS",slug:"tng-foods",status:"CONCEPT / PLANNED",tagline:"Future consumer concept",role:"Future consumer vertical",description:"A future consumer concept under the wider TNG GROUP BD portfolio.",capabilities:["Food essentials","Consumer products","Supply concepts"],color:"#90C010"},
-{name:"TNG VENTURES",slug:"tng-ventures",status:"STRATEGIC ARM",tagline:"Portfolio & venture direction",role:"Strategic portfolio arm",description:"The strategic arm for portfolio direction, venture building and long-term opportunity development.",capabilities:["Venture building","Portfolio strategy","Capital direction","New business development"],color:"#90C010"}
-];
-export const governance = "AI assists. Automation executes. TNG BD decides.";
-export const groupPositioning = "TNG GROUP BD is a Bangladesh-focused, technology-enabled business ecosystem being developed around commerce, technology, AI, creativity and disciplined corporate governance.";
+import { corporate } from "@/content/corporate";
+import { records } from "@/content/portfolio";
+export const origin = "https://tng.bd";
+export const contact = corporate.email;
+export const governance = corporate.doctrine;
+export const groupPositioning = corporate.positioning;
+export const statuses = [
+  "OPERATING",
+  "IN DEVELOPMENT",
+  "PLANNED",
+  "CONCEPT / PLANNED",
+  "STRATEGIC ARM",
+] as const;
+export type Status = (typeof statuses)[number];
+export type Brand = {
+  slug: string;
+  name: string;
+  status: Status;
+  sector: string;
+  role: string;
+  description: string;
+  focus: string[];
+  tagline?: string;
+  logo?: string;
+};
+export const brands = records.map((entry, index) => ({
+  ...entry,
+  parent: "TNG GROUP BD",
+  order: index + 1,
+  visibility: "public" as const,
+  evidenceSource: corporate.source,
+  lastVerifiedAt: "2026-12-09",
+  logoSource: entry.logo ? "TECH & GEAR brand folder / LOGO / Logo.jpg" : null,
+}));
+export const navigation = [
+  ["Home", "/"],
+  ["Group", "/group"],
+  ["Portfolio", "/portfolio"],
+  ["Technology", "/technology"],
+  ["Governance", "/governance"],
+  ["Leadership", "/leadership"],
+  ["Corporate Profile", "/corporate-profile"],
+  ["Contact", "/contact"],
+] as const;
+export const corporateRoutes = navigation.map(([, href]) => href);
+export function portfolioPath(slug: string) {
+  return "/portfolio/" + (slug === "tng-ait-bd" ? "tng-ait" : slug);
+}
+export function pageMeta(title: string, path: string, description?: string) {
+  const summary = description ?? descriptions[path] ?? corporate.positioning;
+  return {
+    title,
+    description: summary,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description: summary,
+      url: path,
+      siteName: corporate.name,
+      type: "website" as const,
+      images: ["/media/corporate-preview.jpg"],
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description: summary,
+      images: ["/media/corporate-preview.jpg"],
+    },
+  };
+}
+const descriptions: Record<string, string> = {
+  "/group":
+    "Explore TNG BD LTD, the operating brand, technology backbone and strategic arm of TNG GROUP BD.",
+  "/technology":
+    "Explore the conceptual architecture of TNG OS, the group’s digital operating backbone in development.",
+  "/governance":
+    "Understand evidence requirements, human approval and the controls guiding TNG GROUP BD.",
+  "/leadership":
+    "Meet MD Shahriar, founder, CEO and systems architect of TNG GROUP BD.",
+  "/contact":
+    "Contact the office of the founder and CEO of TNG GROUP BD for corporate enquiries.",
+  "/corporate-profile":
+    "Read or print the TNG GROUP BD corporate profile, portfolio status, leadership and strategic direction.",
+  "/portfolio":
+    "Browse all eight TNG GROUP BD entities by their role and development status.",
+};

@@ -1,1 +1,10 @@
-import type { MetadataRoute } from "next"; export default function sitemap():MetadataRoute.Sitemap{return[{url:"https://tng.bd",lastModified:new Date()},{url:"https://tng.bd/corporate-profile",lastModified:new Date()}]}
+import type { MetadataRoute } from "next";
+import { brands, corporateRoutes, origin, portfolioPath } from "@/lib/content";
+export const dynamic = "force-static";
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    ...corporateRoutes,
+    "/updates",
+    ...brands.map((b) => portfolioPath(b.slug)),
+  ].map((path) => ({ url: origin + path }));
+}
