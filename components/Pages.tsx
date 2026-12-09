@@ -107,6 +107,7 @@ export function Profile() {
           {[
             ["Public group identity", "TNG GROUP BD"],
             ["Corporate entity", "TNG BD LTD"],
+            ["Group main office", corporate.mainOffice],
             ["Founder & CEO", "MD Shahriar"],
             ["Technology backbone", "TNG OS · In development"],
             ["Operating brand", "TECH & GEAR"],
@@ -186,6 +187,8 @@ export function Contact() {
         </a>
         <p>
           MD Shahriar · TNG BD LTD
+          <br />
+          Group main office · {corporate.mainOffice}
 
         </p>
       </div>

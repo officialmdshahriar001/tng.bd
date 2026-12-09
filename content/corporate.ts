@@ -2,6 +2,7 @@ export const corporate = {
   name: "TNG GROUP BD",
   entity: "TNG BD LTD",
   email: "ceo@tng.bd",
+  mainOffice: "Sreenagar, Munshiganj, Bangladesh",
   positioning:
     "A Bangladesh-focused, technology-enabled business ecosystem being developed around commerce, technology, AI, creativity and disciplined corporate governance.",
   operatingIdea:
