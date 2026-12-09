@@ -1,3 +1,19 @@
-import { notFound } from "next/navigation"; import { brands } from "@/lib/content"; import Link from "next/link";
-export function generateStaticParams(){return brands.map(b=>({slug:b.slug}))}
-export default async function BrandPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params; const b=brands.find(x=>x.slug===slug); if(!b) notFound(); return <main><section className="page-hero brand-page" style={{"--accent":b.color} as React.CSSProperties}><p className="eyebrow">{b.status}</p><div className="brand-logo-text large">{b.name}</div><h1>{b.tagline}</h1><p className="lead">{b.description}</p></section><section className="section two-col"><div><p className="eyebrow">BRAND ROLE</p><h2>{b.role}</h2></div><div><p className="copy">{b.description}</p><div className="chips large-chips">{b.capabilities.map(x=><span key={x}>{x}</span>)}</div></div></section><section className="section"><Link className="btn ghost" href="/profile">Back to Group Profile</Link></section></main>}
+import { notFound } from "next/navigation";
+import { BrandProfile } from "@/components/BrandProfile";
+import { brands, pageMeta, portfolioPath } from "@/lib/content";
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return brands.map(({ slug }) => ({ slug }));
+}
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const b = brands.find((item) => item.slug === slug);
+  return b ? pageMeta(b.name, portfolioPath(slug), b.description) : {};
+}
+export default async function BrandPage({ params }: Props) {
+  const { slug } = await params;
+  const b = brands.find((item) => item.slug === slug);
+  if (!b) notFound();
+  return <BrandProfile brand={b} />;
+}

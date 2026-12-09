@@ -1,5 +1,50 @@
+import { groupArtwork, groupSymbol } from "@/content/identity";
 import type { Metadata } from "next";
+import { Analytics } from "@/components/Analytics";
+import { Footer, Header } from "@/components/Shell";
+import { groupPositioning, origin } from "@/lib/content";
 import "./globals.css";
-import { Header, Footer } from "@/components/Shell";
-export const metadata: Metadata={title:"TNG GROUP BD — Building Businesses. Connecting Technology.",description:"TNG GROUP BD — the businesses, the technology connecting them, and the governance system keeping them accountable.",metadataBase:new URL("https://tng.bd")};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/>{children}<Footer/></body></html>}
+
+export const metadata: Metadata = {
+  metadataBase: new URL(origin),
+  title: { default: "TNG GROUP BD", template: "%s | TNG GROUP BD" },
+  description: groupPositioning,
+  icons: { icon: groupSymbol.src },
+  robots:
+    process.env.VERCEL_ENV === "preview"
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
+};
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "TNG GROUP BD",
+              legalName: "TNG BD LTD",
+              logo: origin + groupArtwork.src,
+              url: origin,
+              description: groupPositioning,
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+        <Analytics />
+        <Header />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}

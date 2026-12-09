@@ -1,3 +1,118 @@
 import Link from "next/link";
-import { brands, governance, groupPositioning } from "@/lib/content";
-export default function Home(){return <main><section className="hero"><div className="hero-copy"><p className="eyebrow">ONE VISION · MULTIPLE BUSINESSES · A BIGGER TOMORROW</p><h1>Building businesses.<br/><em>Connecting technology.</em></h1><p className="lead">{groupPositioning}</p><div className="actions"><Link className="btn primary" href="/profile">Explore Group Profile</Link><Link className="btn ghost" href="#portfolio">View Portfolio</Link></div></div><div className="hero-panel"><div className="monogram">TNG</div><div className="panel-line">TNG BD LTD.</div><div className="panel-sub">THE CORPORATE FOUNDATION</div></div></section><section className="statement"><p className="eyebrow">OUR POSITION</p><h2>Not simply multiple brands.</h2><p>We are building businesses, the technology that connects them, and the governance system that keeps them accountable.</p></section><section id="portfolio" className="section"><div className="section-head"><div><p className="eyebrow">OUR PORTFOLIO</p><h2>One ecosystem. Distinct identities.</h2></div><p>Each unit has a defined role and status. Operating claims are kept separate from development and planned initiatives.</p></div><div className="brand-grid">{brands.map(b=><Link href={"/brands/"+b.slug} className="brand-card" key={b.slug} style={{"--accent":b.color} as React.CSSProperties}><div className="brand-top"><span className="brand-status">{b.status}</span><span>↗</span></div><div className="brand-logo-text">{b.name}</div><h3>{b.tagline}</h3><p>{b.description}</p><div className="chips">{b.capabilities.slice(0,3).map(x=><span key={x}>{x}</span>)}</div></Link>)}</div></section><section className="governance"><div><p className="eyebrow">GOVERNANCE DOCTRINE</p><h2>{governance}</h2></div><p>Human approval, RBAC, idempotency, auditability and evidence discipline remain the operating principles for the group's technology systems.</p></section></main>}
+import Portfolio from "@/components/Portfolio";
+import OperatingMap from "@/components/OperatingMap";
+import { corporate, authorityModel } from "@/content/corporate";
+import { pageMeta } from "@/lib/content";
+export const metadata = {
+  ...pageMeta(corporate.name, "/"),
+  title: { absolute: corporate.name },
+};
+export default function Home() {
+  return (
+    <main id="main">
+      <section className="hero">
+        <div className="wrap hero-inner">
+          <div className="hero-copy">
+            <p className="kicker hero-kicker">
+              <span aria-hidden="true" /> Bangladesh · Corporate headquarters
+            </p>
+            <h1>
+              Businesses.
+              <br />
+              <em>Technology.</em>
+              <br />
+              Governance.
+            </h1>
+            <p className="hero-desc">{corporate.operatingIdea}</p>
+            <div className="actions">
+              <Link className="button accent" href="/group">
+                Explore the group
+              </Link>
+              <Link className="button" href="/corporate-profile">
+                Corporate profile
+              </Link>
+            </div>
+          </div>
+          <OperatingMap />
+        </div>
+      </section>
+      <section className="structure-band" aria-labelledby="structure-heading">
+        <div className="wrap">
+          <h2 id="structure-heading">Company structure</h2>
+          <div className="structure-links">
+            <Link href="/group#foundation">
+              <span>Corporate entity</span>
+              <strong>{corporate.entity}</strong>
+              <p>Corporate governance, leadership and strategic direction.</p>
+            </Link>
+            <Link href="/portfolio/tech-and-gear">
+              <span>Operating business</span>
+              <strong>TECH &amp; GEAR</strong>
+              <p>Consumer electronics, retail and technology services.</p>
+            </Link>
+            <Link href="/technology">
+              <span>Technology backbone · In development</span>
+              <strong>TNG OS</strong>
+              <p>
+                Shared digital systems for workflows, automation and governance.
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="wrap home-section" id="portfolio">
+        <div className="section-head">
+          <div>
+            <p className="kicker">Group portfolio</p>
+            <h2>
+              Our portfolio<span>.</span>
+            </h2>
+          </div>
+          <p>
+            Explore the businesses, developing capabilities and future ventures
+            of TNG GROUP BD.
+          </p>
+        </div>
+        <Portfolio />
+      </section>
+      <section className="doctrine" id="governance">
+        <div className="wrap doctrine-inner">
+          <div>
+            <p className="kicker">The operating idea</p>
+            <h2>
+              AI assists.
+              <br />
+              Automation executes.
+              <br />
+              <em>TNG BD decides.</em>
+            </h2>
+            <Link className="button" href="/governance">
+              Explore governance
+            </Link>
+          </div>
+          <ol className="authority-flow">
+            {authorityModel.map(([name, desc]) => (
+              <li key={name}>
+                <strong>{name}</strong>
+                <p>{desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="wrap home-section">
+        <p className="kicker">Technology · In development</p>
+        <h2>
+          TNG OS<span>.</span>
+        </h2>
+        <p className="lead">
+          TNG OS is being developed as the shared digital operating backbone of
+          the ecosystem.
+        </p>
+        <Link className="button" href="/technology">
+          Explore the architecture
+        </Link>
+      </section>
+    </main>
+  );
+}

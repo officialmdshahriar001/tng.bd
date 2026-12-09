@@ -1,42 +1,37 @@
-# TNG GROUP BD — tng.bd
+# TNG GROUP BD corporate website
 
-Production rebuild of the visible Base44 TNG GROUP BD website, prepared as the canonical Next.js codebase for GitHub and Vercel.
+Next.js 16 / React 19 / TypeScript. GitHub is the canonical source. The public site reads versioned corporate data at build time. It requires no database, AI account or external application runtime.
 
-## Migration status
-The Base44 workspace does not expose its source sandbox on the current plan, so a byte-for-byte source export could not be extracted. This implementation is therefore a controlled rebuild based on the visible Base44 application, supplied reference artwork, and canonical TNG GROUP BD information already established in the project.
+## Develop and review
 
-The Base44 application remains the visual reference. Any original logo asset supplied later should replace temporary references without redesigning the mark.
+Use Node 22 or newer. Run `npm ci`, `npm run dev`, then `npm run build` for the Vercel build. Run `TNG_STATIC_EXPORT=1 npm run build` for the private static review copy. `npm audit` checks dependency advisories.
 
-## Corporate architecture
-- TNG GROUP BD — group identity
-- TNG BD LTD — corporate foundation
-- TECH & GEAR — current operating commercial foundation
-- TNG OS — technology backbone
-- TNG AIT BD — AI and automation capability
-- TNG OUTFITS — fashion and lifestyle
-- TNG MUSIC / TNG ARTLAB — planned creative verticals
-- TNG FOODS — concept / planned
-- TNG VENTURES — strategic arm
+## Content and assets
 
-## Evidence discipline
-Operating, in-development, planned and conceptual status labels are intentionally separated. Historical AI memory informs the portfolio; canonical evidence controls claims.
+- `content/corporate.ts` holds positioning, governance, leadership and conceptual architecture. `content/portfolio.ts` holds the portfolio records. `lib/content.ts` supplies public routes, status types, evidence attribution and metadata.
+- Status, order and public wording follow the founder’s 9 December 2026 brief. Human review of the underlying source is required before changing a material claim.
+- Approved founder-supplied artwork is displayed for TNG GROUP BD, TECH & GEAR, TNG OS, TNG ARTLAB and TNG MUSIC. The site uses lossless crops of the supplied lockups and preserves their artwork and color. Missing artwork uses explicit placeholders.
+- The corporate social preview uses Natural Earth public-domain land geometry. Space Grotesk is self-hosted under the included OFL.
+- Primary pages and individual entity profiles are prerendered. Existing /brands, /ventures and /profile URLs retain access to equivalent content with canonical metadata. No admin UI or mutation API is exposed.
 
-Doctrine: **AI assists. Automation executes. TNG BD decides.**
+## Controlled extensions
 
-## Routes
-- `/` — corporate home / portfolio
-- `/profile` — group profile + downloadable corporate profile
-- `/ventures` — portfolio direction
-- `/brands/[slug]` — individual brand profiles
-- `/updates` — corporate publication surface
-- `/dashboard` — content-control UI foundation
+The server-only workflow module defines provider-independent AI draft generation and human review, approval and publishing transitions. The private operator command supports OpenAI draft generation. Persistent storage is a future integration. A production adapter must authenticate principals, enforce authorization server-side, compare revision versions, persist immutable content and append the audit event in one transaction. Restore previous content as a new reviewed revision. Apply CSRF validation, secure session cookies and rate limits when authenticated HTTP writes are introduced. Never expose provider credentials to a client or give AI a publishing principal.
 
-## Local development
-`npm install`
-`npm run dev`
+Analytics uses a consent-gated adapter, disabled by default. No analytics service is configured. Diagram flows describe design intent.
 
-## Vercel
-The Vercel team already has project `tng-group-bd` linked to `officialmdshahriar001/tng.bd`. Pushes to the configured production branch can deploy through the existing Git integration after review.
+## Private GPT drafting
 
-## Important asset rule
-Brand logos are authoritative assets. Do not redraw, substitute or invent a brand mark. Replace temporary Base44 media references with repository-owned canonical logo files when those original files are supplied.
+Use Node 22.13 or later. In the environment that runs the command, set the secret `OPENAI_API_KEY`, the provider selector `TNG_AI_PROVIDER=openai`, and `TNG_OPENAI_MODEL` to a Responses API model enabled for your project that supports structured outputs. The public website and preview build require none of these settings.
+
+Run a first live check with a non-sensitive brief:
+
+```sh
+echo 'Name the operating commercial brand and give its current status.' | npm run --silent ai:draft
+```
+
+The command sends the brief and public corporate facts to OpenAI. It prints a JSON draft and references to the records used. A human reviewer verifies those references before approval. Run the command only in a private operator environment and keep briefs free of secrets. Draft generation has no publishing permissions. Run `node --conditions=react-server --experimental-strip-types --test server/openai.test.mjs` for offline verification.
+
+## Release
+
+Review changes on the draft PR and inspect the matching Vercel preview. Check desktop and mobile navigation, all entities, print output, canonical URLs, sitemap, headers and accessibility. Record the current production deployment before promotion. After approval, merge through the PR and verify the actual response at https://tng.bd against the approved release. To roll back, restore the recorded known-good Vercel production deployment and revert the release commit through a reviewed GitHub PR.
