@@ -3,6 +3,7 @@ import { brands, contact, governance } from "@/lib/content";
 import { corporate } from "@/content/corporate";
 import { Ecosystem } from "./Ecosystem";
 import Portfolio from "./Portfolio";
+import { founderProfile, groupMilestones } from "@/content/history";
 import { PrintButton } from "./PrintButton";
 
 export function PageIntro({
@@ -30,6 +31,19 @@ export function Group() {
         entity has a defined role and a visible development status.
       </PageIntro>
       <Ecosystem />
+      <section id="history" className="profile-block">
+        <h2>Group milestones</h2>
+        <ol className="milestones">
+          {groupMilestones.map((item) => (
+            <li key={item.date}>
+              <time dateTime={item.date}>{"displayDate" in item ? item.displayDate : item.date}</time>
+              <div><h3>{item.label}</h3><p>{item.detail}</p>
+                <a className="text-link" href={item.href}>{item.link}</a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
       <div id="foundation" className="editorial-list">
         {[
           [
@@ -93,6 +107,7 @@ export function Profile() {
           {[
             ["Public group identity", "TNG GROUP BD"],
             ["Corporate entity", "TNG BD LTD"],
+            ["Group main office", corporate.mainOffice],
             ["Founder & CEO", "MD Shahriar"],
             ["Technology backbone", "TNG OS · In development"],
             ["Operating brand", "TECH & GEAR"],
@@ -103,6 +118,11 @@ export function Profile() {
             </div>
           ))}
         </dl>
+      </section>
+      <section className="profile-block">
+        <h2>Founder and leadership</h2>
+        <p>{founderProfile.summary} His retail experience informs the design of TNG OS, the group’s digital operating backbone in development.</p>
+        <Link className="text-link" href="/leadership/">Read the founder’s biography</Link>
       </section>
       <section className="profile-block">
         <h2>Mission and vision</h2>
@@ -168,9 +188,15 @@ export function Contact() {
         <p>
           MD Shahriar · TNG BD LTD
           <br />
-          Dhaka, Bangladesh
+          Group main office · {corporate.mainOffice}
+
         </p>
       </div>
+      <section className="profile-block">
+        <h2>Partnership and investor enquiries</h2>
+        <p>Include your organization, the portfolio entity you are interested in and what you would like to discuss.</p>
+        <a className="button" href={"mailto:" + contact + "?subject=TNG%20GROUP%20BD%20partnership%20enquiry"}>Start a partnership email</a>
+      </section>
       <section
         className="contact-map-block"
         aria-labelledby="contact-map-title"
@@ -179,11 +205,10 @@ export function Contact() {
         <div>
           <p className="kicker">Bangladesh · Dhaka</p>
           <h2 id="contact-map-title" style={{ marginBottom: "0.8rem" }}>
-            A Bangladesh-focused group.
+            TECH &amp; GEAR in Dhaka
           </h2>
           <p style={{ maxWidth: "42rem" }}>
-            The map provides city-level geographic context only. It does not
-            mark a public office address or imply branch coverage.
+            The map shows the city served by the TECH &amp; GEAR showroom. For the shop address and services, visit the <Link className="text-link" href="/portfolio/tech-and-gear/">TECH &amp; GEAR profile</Link>.
           </p>
         </div>
         <iframe

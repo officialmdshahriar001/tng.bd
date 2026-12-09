@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Portfolio from "@/components/Portfolio";
+import { founderProfile } from "@/content/history";
 import OperatingMap from "@/components/OperatingMap";
 import { corporate, authorityModel } from "@/content/corporate";
 import { pageMeta } from "@/lib/content";
@@ -74,6 +75,19 @@ export default function Home() {
           </p>
         </div>
         <Portfolio />
+      </section>
+      <section className="wrap founder-band" aria-labelledby="founder-heading">
+        <div>
+          <p className="kicker">Founder &amp; CEO</p>
+          <h2 id="founder-heading">MD Shahriar</h2>
+        </div>
+        <div>
+          <p className="lead">{founderProfile.summary}</p>
+          <div className="actions">
+            <Link className="button accent" href="/leadership/">Meet the founder</Link>
+            <Link className="button" href="/group/#history">Group milestones</Link>
+          </div>
+        </div>
       </section>
       <section className="doctrine" id="governance">
         <div className="wrap doctrine-inner">

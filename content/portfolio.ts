@@ -3,6 +3,10 @@ import type { Brand } from "@/lib/content";
 export const records: Brand[] = [
   {
     slug: "tech-and-gear",
+    profile: {
+      title: "Choosing and owning a device",
+      body: "Customers can discuss a smartphone purchase, compare accessories or ask about exchanging a device. After a sale, the showroom is a point of contact for warranty and service enquiries.",
+    },
     name: "TECH & GEAR",
     status: "OPERATING",
     sector: "Commerce",
@@ -20,6 +24,10 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-os",
+    profile: {
+      title: "How a retail event could travel through TNG OS",
+      body: "A change to a supplier’s price illustrates the design. An operator would need to know which device and variant the price applies to, when it changed and who can approve its use. TNG OS is being developed to carry that context from the incoming record through review and execution.",
+    },
     logo: portfolioArtwork["tng-os"],
     name: "TNG OS",
     status: "IN DEVELOPMENT",
@@ -36,6 +44,10 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-ait-bd",
+    profile: {
+      title: "Where AI assistance fits",
+      body: "A proposed use case is preparing a product description from reviewed specifications. AI could draft the wording, an editor would check it against the source, and an authorized person would approve publication. This example illustrates the division’s development focus.",
+    },
     name: "TNG AIT BD",
     status: "IN DEVELOPMENT",
     sector: "Technology",
@@ -46,6 +58,10 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-outfits",
+    profile: {
+      title: "Design direction",
+      body: "The apparel concept is intended for urban customers in Bangladesh. Its design brief pairs structured silhouettes with practical details for everyday wear. Product development is the current focus.",
+    },
     name: "TNG OUTFITS",
     status: "IN DEVELOPMENT",
     sector: "Lifestyle",
@@ -57,6 +73,10 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-music",
+    profile: {
+      title: "Creative direction",
+      body: "The planned platform brings writing, recording and digital music into the group’s creative portfolio. Original sound and collaboration with artists define the scope of the idea.",
+    },
     logo: portfolioArtwork["tng-music"],
     name: "TNG MUSIC",
     status: "PLANNED",
@@ -68,6 +88,10 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-artlab",
+    profile: {
+      title: "Studio direction",
+      body: "The planned studio brings design, media and content into one practice. Its proposed role includes developing visual identities and translating them into materials that a brand can use across channels.",
+    },
     logo: portfolioArtwork["tng-artlab"],
     name: "TNG ARTLAB",
     status: "PLANNED",
@@ -79,6 +103,10 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-foods",
+    profile: {
+      title: "The consumer concept",
+      body: "The starting point is everyday food and grocery essentials for households in Bangladesh. At the concept stage, the assortment and the route from supplier to customer are open design questions.",
+    },
     name: "TNG FOODS",
     status: "CONCEPT / PLANNED",
     sector: "Consumer",
@@ -89,6 +117,10 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-ventures",
+    profile: {
+      title: "How opportunities are considered",
+      body: "The strategic arm examines how a proposed business fits the group and what it would take to develop it. Group leadership retains authority over financial decisions and business commitments.",
+    },
     name: "TNG VENTURES",
     status: "STRATEGIC ARM",
     sector: "Strategy",

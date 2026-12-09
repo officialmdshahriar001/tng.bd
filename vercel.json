@@ -1,5 +1,22 @@
 {
   "framework": null,
+  "redirects": [
+    {
+      "source": "/brands/",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/ventures/tng-ait-bd/",
+      "destination": "/portfolio/tng-ait/",
+      "permanent": true
+    },
+    {
+      "source": "/ventures/:slug(tech-and-gear|tng-os|tng-ait|tng-outfits|tng-music|tng-artlab|tng-foods|tng-ventures)/",
+      "destination": "/portfolio/:slug/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
