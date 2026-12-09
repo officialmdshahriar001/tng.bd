@@ -1,3 +1,4 @@
+import { corporate } from "@/content/corporate";
 import { groupArtwork, groupSymbol } from "@/content/identity";
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@/components/Analytics";
@@ -39,6 +40,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "TNG GROUP BD",
               legalName: "TNG BD LTD",
+              address: { "@type": "PostalAddress", streetAddress: corporate.mainOffice, addressCountry: "BD" },
               logo: origin + groupArtwork.src,
               url: origin,
               description: groupPositioning,
