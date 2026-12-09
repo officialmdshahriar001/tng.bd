@@ -15,4 +15,6 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - name: Check private GPT draft flow offline
+        run: node --conditions=react-server --experimental-strip-types --test server/openai.test.mjs
       - run: npm run build

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "ai:draft": "node --conditions=react-server --experimental-strip-types scripts/draft.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

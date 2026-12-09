@@ -16,9 +16,21 @@ Use Node 22 or newer. Run `npm ci`, `npm run dev`, then `npm run build` for the 
 
 ## Controlled extensions
 
-The server-only workflow module defines provider-independent AI draft generation and human review, approval and publishing transitions. It has no deployed provider or database adapter. A production adapter must authenticate principals, enforce authorization server-side, compare revision versions, persist immutable content and append the audit event in one transaction. Restore previous content as a new reviewed revision. Apply CSRF validation, secure session cookies and rate limits when authenticated HTTP writes are introduced. Never expose provider credentials to a client or give AI a publishing principal.
+The server-only workflow module defines provider-independent AI draft generation and human review, approval and publishing transitions. The private operator command supports OpenAI draft generation. Persistent storage is a future integration. A production adapter must authenticate principals, enforce authorization server-side, compare revision versions, persist immutable content and append the audit event in one transaction. Restore previous content as a new reviewed revision. Apply CSRF validation, secure session cookies and rate limits when authenticated HTTP writes are introduced. Never expose provider credentials to a client or give AI a publishing principal.
 
 Analytics uses a consent-gated adapter, disabled by default. No analytics service is configured. Diagram flows describe design intent.
+
+## Private GPT drafting
+
+Use Node 22.13 or later. In the environment that runs the command, set the secret `OPENAI_API_KEY`, the provider selector `TNG_AI_PROVIDER=openai`, and `TNG_OPENAI_MODEL` to a Responses API model enabled for your project that supports structured outputs. The public website and preview build require none of these settings.
+
+Run a first live check with a non-sensitive brief:
+
+```sh
+echo 'Name the operating commercial brand and give its current status.' | npm run --silent ai:draft
+```
+
+The command sends the brief and public corporate facts to OpenAI. It prints a JSON draft and references to the records used. A human reviewer verifies those references before approval. Run the command only in a private operator environment and keep briefs free of secrets. Draft generation has no publishing permissions. Run `node --conditions=react-server --experimental-strip-types --test server/openai.test.mjs` for offline verification.
 
 ## Release
 
