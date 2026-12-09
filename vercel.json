@@ -1,6 +1,5 @@
 {
-  "framework": "nextjs",
-  "cleanUrls": true,
+  "framework": null,
   "headers": [
     {
       "source": "/(.*)",
@@ -31,5 +30,8 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "TNG_STATIC_EXPORT=1 npm run build",
+  "outputDirectory": "out",
+  "trailingSlash": true
 }
