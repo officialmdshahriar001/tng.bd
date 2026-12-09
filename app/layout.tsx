@@ -1,9 +1,14 @@
 import { groupArtwork, groupSymbol } from "@/content/identity";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@/components/Analytics";
 import { Footer, Header } from "@/components/Shell";
 import { groupPositioning, origin } from "@/lib/content";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#ffffff",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),

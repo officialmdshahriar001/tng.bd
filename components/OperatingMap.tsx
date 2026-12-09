@@ -4,10 +4,10 @@ import { operatingLayers } from "@/content/corporate";
 
 function Block({ x, y, h }: { x: number; y: number; h: number }) {
   return (
-    <g stroke="#8dbfa2" strokeWidth=".9">
-      <path fill="#244d39" d={`M${x} ${y - h}l16 -8 16 8 -16 8z`} />
-      <path fill="#122d20" d={`M${x} ${y - h}l16 8v${h}l-16 -8z`} />
-      <path fill="#0d2117" d={`M${x + 16} ${y - h + 8}l16 -8v${h}l-16 8z`} />
+    <g stroke="#36694a" strokeWidth=".9">
+      <path fill="#a6cf55" d={`M${x} ${y - h}l16 -8 16 8 -16 8z`} />
+      <path fill="#4f8b59" d={`M${x} ${y - h}l16 8v${h}l-16 -8z`} />
+      <path fill="#397344" d={`M${x + 16} ${y - h + 8}l16 -8v${h}l-16 8z`} />
     </g>
   );
 }
@@ -30,7 +30,7 @@ export default function OperatingMap() {
             >
               <path
                 d="M0 0l22 11M22 0L0 11"
-                stroke="#779e83"
+                stroke="#8eac83"
                 strokeWidth=".65"
                 opacity=".48"
               />
@@ -41,11 +41,11 @@ export default function OperatingMap() {
               height="15"
               patternUnits="userSpaceOnUse"
             >
-              <circle cx="1" cy="1" r=".75" fill="#639074" opacity=".36" />
+              <circle cx="1" cy="1" r=".75" fill="#a9c1a0" opacity=".36" />
             </pattern>
           </defs>
           <rect width="480" height="370" fill="url(#ticks)" />
-          <g stroke="#385843" fill="none" strokeDasharray="3 5">
+          <g stroke="#b2c6ae" fill="none" strokeDasharray="3 5">
             <path d="M176 20v330M57 87v213M294 87v217" />
             <path d="M20 320l160-80 146 73M20 326l160-80 146 73" />
           </g>
@@ -57,13 +57,13 @@ export default function OperatingMap() {
               <g key={i} className={highlight ? "layer highlighted" : "layer"}>
                 <path
                   d={`M48 ${y}l128 60 128 -60v7l-128 60 -128 -60z`}
-                  fill="#102b1d"
-                  stroke="#577963"
+                  fill="#dae8d5"
+                  stroke="#8da98a"
                 />
                 <polygon
                   points={points}
-                  fill={highlight ? "#1d452d" : "#172a20"}
-                  stroke={highlight ? "#91dfad" : "#739982"}
+                  fill={highlight ? "#edf6d9" : "#f5faf1"}
+                  stroke={highlight ? "#568345" : "#8da98a"}
                   strokeWidth="1.2"
                 />
                 <polygon points={points} fill="url(#mesh)" />
@@ -79,7 +79,7 @@ export default function OperatingMap() {
                 {i === 2 && (
                   <path
                     d={`M93 ${y}l45 -21 55 26 63 -29`}
-                    stroke="#00ff66"
+                    stroke="#477220"
                     fill="none"
                     strokeWidth="2"
                   />
@@ -88,13 +88,13 @@ export default function OperatingMap() {
                   className="signal"
                   d={`M299 ${y}h16l9 -9h14`}
                   fill="none"
-                  stroke={highlight ? "#00ff66" : "#647d6b"}
+                  stroke={highlight ? "#477220" : "#698575"}
                 />
                 <circle
                   cx="299"
                   cy={y}
                   r="2.3"
-                  fill={highlight ? "#00ff66" : "#8eab94"}
+                  fill={highlight ? "#477220" : "#698575"}
                 />
               </g>
             );
