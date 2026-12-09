@@ -21,6 +21,7 @@ export type Brand = {
   role: string;
   description: string;
   focus: string[];
+  profile: { title: string; body: string };
   tagline?: string;
   logo?: Artwork;
 };
@@ -79,7 +80,7 @@ const descriptions: Record<string, string> = {
   "/governance":
     "Understand evidence requirements, human approval and the controls guiding TNG GROUP BD.",
   "/leadership":
-    "Meet MD Shahriar, founder, CEO and systems architect of TNG GROUP BD.",
+    "Read how MD Shahriar moved from frontline retail in 2015 to founding TECH & GEAR in 2023 and leading TNG GROUP BD from 2025.",
   "/contact":
     "Contact the office of the founder and CEO of TNG GROUP BD for corporate enquiries.",
   "/corporate-profile":

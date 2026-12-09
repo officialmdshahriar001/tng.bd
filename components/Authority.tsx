@@ -5,6 +5,7 @@ import {
   governanceMatrix,
   technologyFlow,
 } from "@/content/corporate";
+import { founderProfile } from "@/content/history";
 import { PageIntro } from "./Pages";
 import Link from "next/link";
 export function Governance() {
@@ -109,6 +110,11 @@ export function TechPage() {
           ))}
         </div>
       </div>
+      <section className="profile-block">
+        <h2>One workflow in the website repository</h2>
+        <p>The corporate website includes a private drafting command. It gives the configured AI provider a brief and approved portfolio records, then returns draft text and references for a human reviewer. The public repository documents the command and includes an offline test of its review boundary.</p>
+        <a className="text-link" href="https://github.com/officialmdshahriar001/tng.bd#private-gpt-drafting">Read the drafting workflow and its limits</a>
+      </section>
       <div className="profile-block">
         <h2>Future business layer</h2>
         <p>
@@ -129,6 +135,11 @@ export function Leadership() {
       <PageIntro label="Group leadership" title={corporate.founder.name}>
         {corporate.founder.title}
       </PageIntro>
+      <section className="profile-block founder-story">
+        <h2>From the shop floor to group leadership</h2>
+        {founderProfile.biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <a className="text-link" href={founderProfile.linkedIn}>MD Shahriar on LinkedIn</a>
+      </section>
       <section className="profile-block">
         <h2>Leadership remit</h2>
         <p>
