@@ -93,6 +93,7 @@ export function Profile() {
           {[
             ["Public group identity", "TNG GROUP BD"],
             ["Corporate entity", "TNG BD LTD"],
+            ["Main office", corporate.mainOffice],
             ["Founder & CEO", "MD Shahriar"],
             ["Technology backbone", "TNG OS · In development"],
             ["Operating brand", "TECH & GEAR"],
@@ -168,48 +169,10 @@ export function Contact() {
         <p>
           MD Shahriar · TNG BD LTD
           <br />
-          Dhaka, Bangladesh
+          {corporate.mainOffice}
         </p>
       </div>
-      <section
-        className="contact-map-block"
-        aria-labelledby="contact-map-title"
-        style={{ display: "grid", gap: "1rem", marginBlock: "2.5rem" }}
-      >
-        <div>
-          <p className="kicker">Bangladesh · Dhaka</p>
-          <h2 id="contact-map-title" style={{ marginBottom: "0.8rem" }}>
-            A Bangladesh-focused group.
-          </h2>
-          <p style={{ maxWidth: "42rem" }}>
-            The map provides city-level geographic context only. It does not
-            mark a public office address or imply branch coverage.
-          </p>
-        </div>
-        <iframe
-          title="OpenStreetMap view of Dhaka, Bangladesh"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=90.305%2C23.69%2C90.47%2C23.86&layer=mapnik"
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          allowFullScreen
-          style={{
-            width: "100%",
-            height: "clamp(18rem, 38vw, 30rem)",
-            border: "1px solid var(--line)",
-            background: "var(--tint)",
-          }}
-        />
-        <p className="contact-map-credit" style={{ fontSize: "0.82rem" }}>
-          Map data © OpenStreetMap contributors ·{" "}
-          <a
-            href="https://www.openstreetmap.org/#map=12/23.78/90.39"
-            target="_blank"
-            rel="noreferrer"
-          >
-            View the map
-          </a>
-        </p>
-      </section>
+      <section className="profile-block"><h2>Main office</h2><address>{corporate.mainOffice}</address><a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(corporate.mainOffice)}>Search address on map</a></section>
       <Link className="button" href="/corporate-profile">
         Read the corporate profile
       </Link>
