@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "TNG GROUP BD",
     start_url: "/",
     display: "browser",
-    theme_color: "#0B120F",
-    background_color: "#0B120F",
+    theme_color: "#FFFFFF",
+    background_color: "#FFFFFF",
     icons: [
       {
         src: groupSymbol.src,
