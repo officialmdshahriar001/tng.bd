@@ -1,3 +1,4 @@
+import { portfolioArtwork } from "./identity.ts";
 import type { Brand } from "@/lib/content";
 export const records: Brand[] = [
   {
@@ -15,10 +16,11 @@ export const records: Brand[] = [
       "Physical and digital retail",
     ],
     tagline: "Where Style Meets Innovation",
-    logo: "/media/tech-and-gear.jpg",
+    logo: portfolioArtwork["tech-and-gear"],
   },
   {
     slug: "tng-os",
+    logo: portfolioArtwork["tng-os"],
     name: "TNG OS",
     status: "IN DEVELOPMENT",
     sector: "Technology",
@@ -55,6 +57,7 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-music",
+    logo: portfolioArtwork["tng-music"],
     name: "TNG MUSIC",
     status: "PLANNED",
     sector: "Creative",
@@ -65,6 +68,7 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-artlab",
+    logo: portfolioArtwork["tng-artlab"],
     name: "TNG ARTLAB",
     status: "PLANNED",
     sector: "Creative",

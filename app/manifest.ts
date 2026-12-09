@@ -1,3 +1,4 @@
+import { groupSymbol } from "@/content/identity";
 import type { MetadataRoute } from "next";
 export const dynamic = "force-static";
 export default function manifest(): MetadataRoute.Manifest {
@@ -8,6 +9,12 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "browser",
     theme_color: "#0B120F",
     background_color: "#0B120F",
-    icons: [{ src: "/site-icon.png", type: "image/png", sizes: "192x192" }],
+    icons: [
+      {
+        src: groupSymbol.src,
+        type: "image/webp",
+        sizes: `${groupSymbol.width}x${groupSymbol.height}`,
+      },
+    ],
   };
 }

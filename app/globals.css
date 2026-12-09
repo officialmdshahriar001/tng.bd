@@ -1156,3 +1156,84 @@ footer {
 .layer-controls button:hover {
   background: #223829;
 }
+
+.site-name {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+.site-name img {
+  display: block;
+  width: clamp(112px, 13vw, 158px);
+  height: auto;
+  border-radius: 2px;
+}
+.ecosystem-logo {
+  display: block;
+  width: 122px;
+  height: auto;
+}
+.record-logo {
+  display: block;
+  width: clamp(92px, 12vw, 146px);
+  height: 54px;
+  object-position: left center;
+  background: transparent;
+}
+.record-head {
+  flex-wrap: wrap;
+}
+.brand-intro img.brand-lockup {
+  width: min(40%, 330px);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.structure-band {
+  padding-block: 1.6rem 1.9rem;
+  background: #0e1711;
+  border-bottom: 1px solid var(--line);
+}
+.structure-band h2 {
+  font-size: 1.18rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.9rem;
+}
+.structure-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.structure-links a {
+  display: block;
+  padding: 0.65rem 1rem;
+  border-left: 1px solid var(--line);
+}
+.structure-links a:hover {
+  background: #17251b;
+}
+.structure-links span {
+  color: #bad6c1;
+  display: block;
+  font-size: 0.82rem;
+}
+.structure-links strong {
+  display: block;
+  font: 600 1.22rem var(--sans);
+  margin: 0.25rem 0;
+}
+.structure-links p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) {
+  .structure-links {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+  .brand-intro:has(.brand-lockup) {
+    flex-wrap: wrap;
+  }
+  .brand-intro img.brand-lockup {
+    width: min(75%, 275px);
+  }
+}

@@ -10,7 +10,7 @@ Use Node 22 or newer. Run `npm ci`, `npm run dev`, then `npm run build` for the 
 
 - `content/corporate.ts` holds positioning, governance, leadership and conceptual architecture. `content/portfolio.ts` holds the portfolio records. `lib/content.ts` supplies public routes, status types, evidence attribution and metadata.
 - Status, order and public wording follow the founder’s 9 December 2026 brief. Human review of the underlying source is required before changing a material claim.
-- TECH & GEAR’s original JPEG comes from the master Drive folder **LOGO & IMG FILES TECH AND GEAR / LOGO / Logo.jpg**, asset ID `1uhOndJIetq8F2dkQSN2knyMU98O13g0w`. Its logo is used only for this entity. Missing approved assets use explicit placeholders. Corporate colors come from the founder’s brief. TNG OUTFITS copy follows its official brand brief v1.0. The generic browser icon is a document symbol.
+- Approved founder-supplied artwork is displayed for TNG GROUP BD, TECH & GEAR, TNG OS, TNG ARTLAB and TNG MUSIC. The site uses lossless crops of the supplied lockups and preserves their artwork and color. Missing artwork uses explicit placeholders.
 - The corporate social preview uses Natural Earth public-domain land geometry. Space Grotesk is self-hosted under the included OFL.
 - Primary pages and individual entity profiles are prerendered. Existing /brands, /ventures and /profile URLs retain access to equivalent content with canonical metadata. No admin UI or mutation API is exposed.
 

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { groupArtwork } from "@/content/identity";
+import { Identity } from "./Identity";
 import { brands, portfolioPath } from "@/lib/content";
 const tiers = [
   { name: "Operating business", slugs: ["tech-and-gear"] },
@@ -15,8 +17,13 @@ export function Ecosystem() {
       <div className="map-tier">
         <h3>Group identity</h3>
         <div>
-          <Link href="/corporate-profile">TNG GROUP BD</Link>
-          <span className="asset-placeholder">Logo pending</span>
+          <Link href="/corporate-profile">
+            <Identity
+              artwork={groupArtwork}
+              alt="TNG GROUP BD"
+              className="ecosystem-logo"
+            />
+          </Link>
         </div>
       </div>
       <div className="map-tier">

@@ -1,3 +1,4 @@
+import type { Artwork } from "@/content/identity";
 import { corporate } from "@/content/corporate";
 import { records } from "@/content/portfolio";
 export const origin = "https://tng.bd";
@@ -21,7 +22,7 @@ export type Brand = {
   description: string;
   focus: string[];
   tagline?: string;
-  logo?: string;
+  logo?: Artwork;
 };
 export const brands = records.map((entry, index) => ({
   ...entry,
@@ -30,7 +31,9 @@ export const brands = records.map((entry, index) => ({
   visibility: "public" as const,
   evidenceSource: corporate.source,
   lastVerifiedAt: "2026-12-09",
-  logoSource: entry.logo ? "TECH & GEAR brand folder / LOGO / Logo.jpg" : null,
+  logoSource: entry.logo
+    ? "Founder-supplied artwork for the corporate release"
+    : null,
 }));
 export const navigation = [
   ["Home", "/"],

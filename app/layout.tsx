@@ -1,3 +1,4 @@
+import { groupArtwork, groupSymbol } from "@/content/identity";
 import type { Metadata } from "next";
 import { Analytics } from "@/components/Analytics";
 import { Footer, Header } from "@/components/Shell";
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: { default: "TNG GROUP BD", template: "%s | TNG GROUP BD" },
   description: groupPositioning,
-  icons: { icon: "/site-icon.png" },
+  icons: { icon: groupSymbol.src },
   robots:
     process.env.VERCEL_ENV === "preview"
       ? { index: false, follow: false }
@@ -32,6 +33,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "TNG GROUP BD",
+              legalName: "TNG BD LTD",
+              logo: origin + groupArtwork.src,
               url: origin,
               description: groupPositioning,
             }).replace(/</g, "\\u003c"),

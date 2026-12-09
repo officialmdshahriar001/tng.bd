@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { groupArtwork } from "@/content/identity";
+import { Identity } from "./Identity";
 import { navigation } from "@/lib/content";
 
 export function Header() {
@@ -11,7 +13,7 @@ export function Header() {
     <header className="header">
       <div className="wrap header-inner">
         <Link className="site-name" href="/" onClick={() => setOpen(false)}>
-          TNG GROUP <span>BD</span>
+          <Identity artwork={groupArtwork} alt="TNG GROUP BD home" />
         </Link>
         <button
           className="menu-toggle"
@@ -59,7 +61,7 @@ export function Footer() {
       <div className="wrap footer-inner">
         <div>
           <Link className="site-name" href="/">
-            TNG GROUP <span>BD</span>
+            <Identity artwork={groupArtwork} alt="TNG GROUP BD home" />
           </Link>
           <p>TNG BD LTD · Bangladesh</p>
         </div>

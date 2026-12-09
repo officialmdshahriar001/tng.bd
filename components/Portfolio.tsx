@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { Identity } from "./Identity";
 import { brands, portfolioPath, statuses, type Status } from "@/lib/content";
 
 export function StatusLabel({ status }: { status: Status }) {
@@ -40,13 +41,11 @@ export default function Portfolio() {
           <Link href={portfolioPath(b.slug)} className="record" key={b.slug}>
             <div className="record-head">
               {b.logo ? (
-                <img
-                  loading="lazy"
-                  width="58"
-                  height="46"
-                  src={b.logo}
-                  alt={b.name + " logo"}
+                <Identity
+                  artwork={b.logo}
+                  alt=""
                   className="record-logo"
+                  lazy
                 />
               ) : (
                 <span className="asset-placeholder">

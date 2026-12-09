@@ -2,7 +2,7 @@ import Link from "next/link";
 import Portfolio from "@/components/Portfolio";
 import OperatingMap from "@/components/OperatingMap";
 import { corporate, authorityModel } from "@/content/corporate";
-import { brands, pageMeta } from "@/lib/content";
+import { pageMeta } from "@/lib/content";
 export const metadata = {
   ...pageMeta(corporate.name, "/"),
   title: { absolute: corporate.name },
@@ -36,29 +36,30 @@ export default function Home() {
           <OperatingMap />
         </div>
       </section>
-      <div className="metric-band">
-        <div className="wrap metrics">
-          {[
-            [brands.length, "Portfolio entities"],
-            [
-              brands.filter((b) => b.status === "OPERATING").length,
-              "Operating brand",
-            ],
-            [
-              brands.filter((b) => b.status === "IN DEVELOPMENT").length,
-              "In development",
-            ],
-            ["BD", "Group focus"],
-          ].map(([v, l]) => (
-            <div className="metric" key={l}>
-              <strong>
-                {typeof v === "number" ? String(v).padStart(2, "0") : v}
-              </strong>
-              <span>{l}</span>
-            </div>
-          ))}
+      <section className="structure-band" aria-labelledby="structure-heading">
+        <div className="wrap">
+          <h2 id="structure-heading">Company structure</h2>
+          <div className="structure-links">
+            <Link href="/group#foundation">
+              <span>Corporate entity</span>
+              <strong>{corporate.entity}</strong>
+              <p>Corporate governance, leadership and strategic direction.</p>
+            </Link>
+            <Link href="/portfolio/tech-and-gear">
+              <span>Operating business</span>
+              <strong>TECH &amp; GEAR</strong>
+              <p>Consumer electronics, retail and technology services.</p>
+            </Link>
+            <Link href="/technology">
+              <span>Technology backbone · In development</span>
+              <strong>TNG OS</strong>
+              <p>
+                Shared digital systems for workflows, automation and governance.
+              </p>
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
       <section className="wrap home-section" id="portfolio">
         <div className="section-head">
           <div>

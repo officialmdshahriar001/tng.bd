@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Identity } from "./Identity";
 import type { Brand } from "@/lib/content";
 import { StatusLabel } from "./Portfolio";
 export function BrandProfile({ brand: b }: { brand: Brand }) {
@@ -14,11 +15,10 @@ export function BrandProfile({ brand: b }: { brand: Brand }) {
           <p className="lead">{b.role}</p>
         </div>
         {b.logo ? (
-          <img
-            src={b.logo}
-            alt={b.name + " original logo"}
-            width="165"
-            height="157"
+          <Identity
+            artwork={b.logo}
+            alt={b.name + " logo"}
+            className="brand-lockup"
           />
         ) : (
           <span className="asset-placeholder">Official logo pending</span>
