@@ -5,7 +5,7 @@ export const records: Brand[] = [
     slug: "tech-and-gear",
     profile: {
       title: "Choosing and owning a device",
-      body: "Customers can discuss a smartphone purchase, compare accessories or ask about exchanging a device. After a sale, the showroom is a point of contact for warranty and service enquiries.",
+      body: "Customers can discuss a smartphone purchase, compare accessories or ask about exchanging a device. Customers can also ask TECH & GEAR about warranty and service after a purchase.",
     },
     name: "TECH & GEAR",
     status: "OPERATING",
