@@ -208,7 +208,7 @@ export function Contact() {
             TECH &amp; GEAR in Dhaka
           </h2>
           <p style={{ maxWidth: "42rem" }}>
-            The map shows the city served by the TECH &amp; GEAR showroom. For the shop address and services, visit the <Link className="text-link" href="/portfolio/tech-and-gear/">TECH &amp; GEAR profile</Link>.
+            The map shows the city served by the TECH &amp; GEAR showroom. Learn more about consumer technology retail services on the <Link className="text-link" href="/portfolio/tech-and-gear/">TECH &amp; GEAR profile</Link>.
           </p>
         </div>
         <iframe
