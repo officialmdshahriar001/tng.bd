@@ -6,7 +6,7 @@ import { StatusLabel } from "./Portfolio";
 export function BrandProfile({ brand: b }: { brand: Brand }) {
   const details = businessProfiles[b.slug];
   return (
-    <main id="main" className={"wrap detail brand-detail " + b.slug}>
+    <main id="main" data-brand={b.slug} className={"wrap detail brand-detail " + b.slug}>
       <p className="breadcrumb">
         <Link href="/portfolio">Portfolio</Link> / {b.sector}
       </p>

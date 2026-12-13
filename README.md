@@ -10,7 +10,7 @@ Use Node 22 or newer. Run `npm ci`, `npm run dev`, then `npm run build` for the 
 
 - `content/corporate.ts` holds positioning, governance, leadership and conceptual architecture. `content/portfolio.ts` holds the portfolio records. `lib/content.ts` supplies public routes, status types, evidence attribution and metadata.
 - Status, order and public wording follow the founder’s 9 December 2026 brief. Human review of the underlying source is required before changing a material claim.
-- Approved founder-supplied artwork is displayed for TNG GROUP BD, TECH & GEAR, TNG OS, TNG ARTLAB and TNG MUSIC. The site uses lossless crops of the supplied lockups and preserves their artwork and color. Missing artwork uses explicit placeholders.
+- The group and all eight portfolio businesses use founder-supplied artwork. Keep full-size lossless WebP lockups in `public/media/brands` for profile pages and downloads. For larger marks, also export a lossless WebP copy in `cards/` fitted inside 400 × 184 without upscaling, recolouring or changing the aspect ratio. Do not publish the source boards.
 - The corporate social preview uses Natural Earth public-domain land geometry. Space Grotesk is self-hosted under the included OFL.
 - Primary pages and individual entity profiles are prerendered. Existing /brands, /ventures and /profile URLs retain access to equivalent content with canonical metadata. No admin UI or mutation API is exposed.
 

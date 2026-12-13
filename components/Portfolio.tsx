@@ -38,13 +38,14 @@ export default function Portfolio() {
       </span>
       <div className="records">
         {visible.map((b) => (
-          <Link href={portfolioPath(b.slug)} className="record" key={b.slug}>
+          <Link href={portfolioPath(b.slug)} className="record" data-brand={b.slug} key={b.slug}>
             <div className="record-head">
               {b.logo ? (
                 <Identity
                   artwork={b.logo}
                   alt=""
                   className="record-logo"
+                  compact
                   lazy
                 />
               ) : (

@@ -1,5 +1,6 @@
 export type Artwork = {
   src: string;
+  cardSrc?: string;
   width: number;
   height: number;
 };
@@ -16,17 +17,21 @@ export const groupSymbol: Artwork = {
   height: 160,
 };
 
-export const portfolioArtwork: Readonly<Partial<Record<string, Artwork>>> = {
-  "tech-and-gear": {
-    src: "/media/brands/tech-and-gear.webp",
-    width: 357,
-    height: 92,
-  },
-  "tng-os": { src: "/media/brands/tng-os.webp", width: 785, height: 215 },
-  "tng-music": { src: "/media/brands/tng-music.webp", width: 576, height: 333 },
-  "tng-artlab": {
-    src: "/media/brands/tng-artlab.webp",
-    width: 1044,
-    height: 804,
-  },
-};
+function portfolioMark(slug: string, width: number, height: number): Artwork {
+  const src = `/media/brands/${slug}.webp`;
+  return {
+    src, width, height,
+    cardSrc: width <= 400 && height <= 184 ? src : `/media/brands/cards/${slug}.webp`,
+  };
+}
+
+export const portfolioArtwork = {
+  "tech-and-gear": portfolioMark("tech-and-gear", 357, 92),
+  "tng-outfits": portfolioMark("tng-outfits", 378, 392),
+  "tng-os": portfolioMark("tng-os", 785, 215),
+  "tng-ait-bd": portfolioMark("tng-ait-bd", 788, 244),
+  "tng-music": portfolioMark("tng-music", 576, 333),
+  "tng-artlab": portfolioMark("tng-artlab", 1044, 804),
+  "tng-foods": portfolioMark("tng-foods", 1060, 340),
+  "tng-ventures": portfolioMark("tng-ventures", 624, 229),
+} as const;

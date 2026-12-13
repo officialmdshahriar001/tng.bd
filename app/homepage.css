@@ -184,16 +184,16 @@
 .home-portfolio-heading p { font-size: 0.91rem; color: #e4ede5; margin-top: .2rem; }
 .home-cards {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
-  gap: 12px;
+  gap: clamp(14px, 1.45vw, 24px);
 }
 .home-card {
   min-width: 0;
   position: relative;
-  background: var(--home-white);
+  background: white;
   color: #0a1d13;
-  border-radius: 10px;
+  border-radius: 15px;
   overflow: hidden;
   border: 1px solid #ffffff66;
   display: flex;
@@ -201,22 +201,20 @@
   box-shadow: 0 5px 16px #001d1280;
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
-.home-card:hover, .home-card:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 24px #001a11c0; }
+.home-card:hover, .home-card:focus-visible { transform: translateY(-4px); border-color: var(--brand-accent); box-shadow: 0 10px 24px #001a11c0; }
 .home-card-text {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
   text-align: center;
-  padding: .64rem .4rem .6rem;
-  min-height: 128px;
-  gap: .2rem;
+  padding: 1rem .7rem;
+  gap: .4rem;
 }
-.home-card-logo { display: block; max-width: 92px; max-height: 35px; width: auto; height: auto; object-fit: contain; }
+.home-card-logo { display: block; width: min(94%, 200px); height: clamp(66px, 5.2vw, 84px); object-fit: contain; }
 .home-card h3 {
   font-family: var(--body);
-  font-size: clamp(0.91rem, 1.12vw, 1.16rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.45rem);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -224,10 +222,10 @@
 }
 .home-card-text p {
   color: #455249;
-  font-size: 0.68rem;
+  font-size: clamp(.82rem, 1.1vw, 1rem);
   line-height: 1.2;
   max-width: 100%;
-  min-height: 2.4em;
+  padding-bottom: .45rem;
   display: flex;
   align-items: center;
 }
@@ -237,11 +235,11 @@
   justify-content: center;
   gap: 4px;
   margin-top: auto;
-  padding: .22rem .48rem;
+  padding: .35rem .73rem;
   min-height: 20px;
   border-radius: 999px;
   font-family: var(--body);
-  font-size: .65rem;
+  font-size: .79rem;
   font-weight: 650;
   text-transform: capitalize;
   white-space: nowrap;
@@ -252,7 +250,7 @@
 .home-status-2 { color: #084974; background: #c4eafa; }
 .home-status-3 { color: #42522b; background: #e3e8cf; }
 .home-status-4 { color: #135442; background: #d6e9df; }
-.home-card-photo { display: block; width: 100%; height: clamp(92px, 7.4vw, 128px); object-fit: cover; }
+.home-card-photo { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
 .home-card-visit {
   position: absolute;
   bottom: 0.5rem;
@@ -293,10 +291,6 @@
   .home-nav { gap: .2rem; }
   .home-nav-link { padding-inline: .6rem; }
   .home-nav-active { padding-inline: 1rem; }
-  .home-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .home-card h3 { font-size: 1.15rem; }
-  .home-card-text p { font-size: .78rem; min-height: 1.2em; }
-  .home-card-photo { height: 132px; }
 }
 @media (max-width: 1050px) {
   .home-header-inner { min-height: 68px; }
@@ -348,11 +342,11 @@
   .home-portfolio-heading h2::before, .home-portfolio-heading h2::after { width: 1.3rem; }
   .home-portfolio-heading p { font-size: .8rem; }
   .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .home-card-text { padding: .62rem .45rem .45rem; min-height: 122px; }
+  .home-card-text { padding: .8rem .45rem; gap: .35rem; }
   .home-card h3 { font-size: clamp(.91rem, 3.7vw, 1.13rem); }
-  .home-card-text p { min-height: 2.4em; font-size: .69rem; }
-  .home-card-photo { height: clamp(90px, 26vw, 145px); }
-  .home-card-logo { max-height: 32px; max-width: 88px; }
+  .home-card-text p { min-height: 2.6em; font-size: .76rem; padding-bottom: .2rem; }
+  .home-card-logo { height: clamp(54px, 14vw, 78px); }
+  .home-status { font-size: .7rem; padding: .32rem .42rem; }
   .home-card-visit { opacity: 1; width: 24px; height: 24px; }
   .home-technology-section { grid-template-columns: 1fr; }
 }
@@ -361,8 +355,7 @@
   .home-hero { min-height: 515px; }
   .home-cta { width: 100%; }
   .home-portfolio-inner { width: calc(100% - 1.3rem); }
-  .home-card-text { min-height: 132px; }
-  .home-status { font-size: .6rem; padding-inline: .35rem; }
+  .home-status { font-size: .65rem; padding-inline: .35rem; }
   .home-portfolio-heading h2::before, .home-portfolio-heading h2::after { width: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) {

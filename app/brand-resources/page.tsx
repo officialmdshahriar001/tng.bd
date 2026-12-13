@@ -22,7 +22,7 @@ export default function BrandResources() {
     <section className="profile-block"><h2>Approved artwork</h2>
       <p>Use the original marks with their colours, aspect ratios and lettering intact. Leave clear space around each mark; do not redraw, stretch, recolour or add unapproved effects. Placement must retain legibility and contrast.</p>
       <div className="brand-library">{assets.map(({ name, logo }) => <div key={name}>
-        {logo ? <><Identity artwork={logo} className="record-logo" alt={name} lazy />
+        {logo ? <><Identity artwork={logo} className="record-logo" alt={name} compact lazy />
         <a className="text-link" href={logo.src} download>Download {name} artwork</a></> :
         <><strong>{name}</strong><p>Official logo pending. Use the approved brand name as text.</p></>}
       </div>)}</div>
