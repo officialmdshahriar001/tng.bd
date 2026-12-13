@@ -837,14 +837,21 @@ footer {
 .footer-inner p {
   margin-top: 0.35rem;
 }
-.tech-and-gear .brand-intro {
-  border-left: 3px solid #006030;
+[data-brand="tech-and-gear"] { --brand-accent: #006030; }
+[data-brand="tng-outfits"] { --brand-accent: #96bf1c; }
+[data-brand="tng-os"] { --brand-accent: #59af24; }
+[data-brand="tng-ait-bd"] { --brand-accent: #007d98; }
+[data-brand="tng-music"] { --brand-accent: #171419; }
+[data-brand="tng-artlab"] { --brand-accent: #26883b; }
+[data-brand="tng-foods"] { --brand-accent: #81b338; }
+[data-brand="tng-ventures"] { --brand-accent: #c2a35e; }
+.brand-detail .brand-intro {
+  border-left: 3px solid var(--brand-accent, var(--accent));
   padding-left: 1.2rem;
 }
-.tng-outfits .brand-intro {
-  border-left: 3px solid #b4b8ad;
-  padding-left: 1.2rem;
-}
+.record:hover, .map-tier a[data-brand]:hover { border-color: var(--brand-accent); }
+.map-tier a[data-brand] { background: white; }
+.map-tier a .record-logo { width: 144px; height: 58px; margin-bottom: .5rem; }
 @supports (animation-timeline: view()) {
   .home-section > .section-head {
     animation: reveal linear both;
@@ -1180,8 +1187,8 @@ footer {
 }
 .record-logo {
   display: block;
-  width: clamp(92px, 12vw, 146px);
-  height: 54px;
+  width: min(100%, 162px);
+  height: 70px;
   object-position: left center;
   background: transparent;
 }
@@ -1191,8 +1198,8 @@ footer {
 .brand-intro img.brand-lockup {
   width: min(40%, 330px);
   height: auto;
-  border: 1px solid var(--line);
-  border-radius: 3px;
+  max-height: 158px;
+  object-position: center;
 }
 .structure-band {
   padding-block: 1.6rem 1.9rem;
@@ -1262,7 +1269,8 @@ footer {
 }
 
 .brand-library { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.brand-library > div { padding: 1rem; border: 1px solid var(--line); }
+.brand-library > div { padding: 1rem; border: 1px solid var(--line); text-align: center; }
+.brand-library .record-logo { width: min(100%, 200px); height: 92px; margin: 0 auto 1rem; object-position: center; }
 .footer-links { flex-wrap: wrap; }
 
 /* Corporate completion: responsive content grids and compact profile details. */

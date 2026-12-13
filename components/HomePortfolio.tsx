@@ -20,10 +20,10 @@ export function HomePortfolio() {
         </div>
         <div className="home-cards">
           {showcase.map((brand) => (
-            <Link className="home-card" href={portfolioPath(brand.slug)} key={brand.slug}>
+            <Link className="home-card" data-brand={brand.slug} href={portfolioPath(brand.slug)} key={brand.slug}>
               <div className="home-card-text">
                 {brand.logo && (
-                  <Identity artwork={brand.logo} alt="" className="home-card-logo" />
+                  <Identity artwork={brand.logo} alt="" className="home-card-logo" compact lazy />
                 )}
                 <h3>{brand.name}</h3>
                 <p>{brand.role}</p>
@@ -35,7 +35,7 @@ export function HomePortfolio() {
               <img
                 className="home-card-photo"
                 src={"/media/homepage/" + brand.slug + ".webp"}
-                width={640} height={400} alt="" decoding="async"
+                width={640} height={400} loading="lazy" alt="" decoding="async"
               />
               <span className="home-card-visit" aria-hidden="true">
                 <ArrowRightIcon />

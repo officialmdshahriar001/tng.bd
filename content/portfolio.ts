@@ -44,6 +44,7 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-ait-bd",
+    logo: portfolioArtwork["tng-ait-bd"],
     profile: {
       title: "Where AI assistance fits",
       body: "A proposed use case is preparing a product description from reviewed specifications. AI could draft the wording, an editor would check it against the source, and an authorized person would approve publication. This example illustrates the division’s development focus.",
@@ -58,6 +59,7 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-outfits",
+    logo: portfolioArtwork["tng-outfits"],
     profile: {
       title: "Design direction",
       body: "The apparel concept is intended for urban customers in Bangladesh. Its design brief pairs structured silhouettes with practical details for everyday wear. Product development is the current focus.",
@@ -102,6 +104,7 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-foods",
+    logo: portfolioArtwork["tng-foods"],
     profile: {
       title: "The consumer concept",
       body: "The starting point is everyday food and grocery essentials for households in Bangladesh. At the concept stage, the assortment and the route from supplier to customer are open design questions.",
@@ -116,6 +119,7 @@ export const records: Brand[] = [
   },
   {
     slug: "tng-ventures",
+    logo: portfolioArtwork["tng-ventures"],
     profile: {
       title: "How opportunities are considered",
       body: "The strategic arm examines how a proposed business fits the group and what it would take to develop it. Group leadership retains authority over financial decisions and business commitments.",

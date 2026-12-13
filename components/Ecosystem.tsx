@@ -40,7 +40,8 @@ export function Ecosystem() {
             {t.slugs.map((slug) => {
               const b = brands.find((x) => x.slug === slug)!;
               return (
-                <Link key={slug} href={portfolioPath(slug)}>
+                <Link key={slug} href={portfolioPath(slug)} data-brand={slug}>
+                  {b.logo && <Identity artwork={b.logo} alt="" className="record-logo" compact lazy />}
                   {b.name}
                   <small>{b.status}</small>
                 </Link>

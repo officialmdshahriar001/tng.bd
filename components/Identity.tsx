@@ -5,16 +5,18 @@ export function Identity({
   alt,
   className,
   lazy = false,
+  compact = false,
 }: {
   artwork: Artwork;
   alt: string;
   className?: string;
   lazy?: boolean;
+  compact?: boolean;
 }) {
   return (
     <img
       className={className}
-      src={artwork.src}
+      src={compact && artwork.cardSrc ? artwork.cardSrc : artwork.src}
       width={artwork.width}
       height={artwork.height}
       alt={alt}

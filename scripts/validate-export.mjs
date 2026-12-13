@@ -32,10 +32,21 @@ assert.match(readRoute("/terms"), /Website terms of use/);
 for (const slug of ["tech-and-gear","tng-os","tng-ait-bd","tng-outfits","tng-music","tng-artlab","tng-foods","tng-ventures","hero"]) {
   assert(existsSync(join("out/media/homepage", slug + ".webp")), "Missing homepage artwork: " + slug);
 }
+for (const route of routes.filter(path => path.startsWith("/portfolio/"))) {
+  const slug = route === "/portfolio/tng-ait" ? "tng-ait-bd" : route.split("/").pop();
+  const master = "/media/brands/" + slug + ".webp";
+  const card = slug === "tech-and-gear" ? master : "/media/brands/cards/" + slug + ".webp";
+  assert(existsSync(join("out", master)) && existsSync(join("out", card)), slug + ": missing artwork");
+  for (const list of ["/", "/portfolio", "/brand-resources", "/group"]) {
+    assert(readRoute(list).includes('src="' + card + '"'), list + ": missing card logo for " + slug);
+  }
+  assert(readRoute(route).includes('src="' + master + '"'), slug + ": profile artwork");
+  assert(readRoute("/brand-resources").includes('href="' + master + '"'), slug + ": download");
+}
 const robots = readFileSync("out/robots.txt", "utf8");
 if (process.env.VERCEL_ENV === "preview") {
   assert.match(robots, /Disallow: \/(?:\r?\n|$)/);
 } else {
   assert.match(robots, /Allow: \/(?:\r?\n|$)/);
 }
-console.log("Validated " + routes.length + " exported routes, canonical metadata, sitemap, essential sections, homepage media and robots rules.");
+console.log("Validated " + routes.length + " exported routes, canonical metadata, sitemap, essential sections, homepage media, portfolio logos and robots rules.");
