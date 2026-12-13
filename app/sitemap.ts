@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/updates",
     "/brand-resources",
     "/site-information",
+    "/terms",
     ...brands.map((b) => portfolioPath(b.slug)),
   ].map((path) => ({ url: origin + path }));
 }

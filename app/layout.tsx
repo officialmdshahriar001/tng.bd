@@ -4,6 +4,7 @@ import { Analytics } from "@/components/Analytics";
 import { Footer, Header } from "@/components/Shell";
 import { groupPositioning, origin } from "@/lib/content";
 import "./globals.css";
+import "./homepage.css";
 
 export const viewport: Viewport = {
   colorScheme: "light",

@@ -192,10 +192,24 @@ export function Contact() {
 
         </p>
       </div>
-      <section className="profile-block">
-        <h2>Partnership and investor enquiries</h2>
-        <p>Include your organization, the portfolio entity you are interested in and what you would like to discuss.</p>
-        <a className="button" href={"mailto:" + contact + "?subject=TNG%20GROUP%20BD%20partnership%20enquiry"}>Start a partnership email</a>
+      <section className="profile-block" id="partnerships">
+        <h2>Corporate partnership enquiries</h2>
+        <p>Choose the subject closest to your proposal. Each option opens your email application with a prepared subject and enquiry outline; no message is sent by this site.</p>
+        <div className="partnership-grid">
+          {[
+            ["Commercial partnerships", "Retail, distribution, technology products and commercial collaboration."],
+            ["Technology & AI", "Enterprise workflows, AI assistance, systems integration and development collaboration."],
+            ["Creative & consumer brands", "Creative production, apparel and consumer-brand collaboration."],
+            ["Strategic & investor correspondence", "Group-level partnerships, venture opportunities and corporate documentation."],
+          ].map(([title, detail]) => (
+            <article key={title}>
+              <h3>{title}</h3><p>{detail}</p>
+              <a className="text-link" href={"mailto:" + contact + "?subject=" + encodeURIComponent("TNG GROUP BD — " + title) + "&body=" + encodeURIComponent("Organization:\nContact name and role:\nPortfolio entity of interest:\nProposal summary:\nPreferred next step:\n")}>Prepare enquiry email</a>
+            </article>
+          ))}
+        </div>
+        <p>Do not include passwords, payment details or confidential material in an initial enquiry. Enquiries do not establish a partnership or business commitment; any next step requires review and authorization.</p>
+        <Link className="text-link" href="/site-information">Privacy information</Link>
       </section>
       <section
         className="contact-map-block"
@@ -208,7 +222,7 @@ export function Contact() {
             TECH &amp; GEAR in Dhaka
           </h2>
           <p style={{ maxWidth: "42rem" }}>
-            The map shows the city served by the TECH &amp; GEAR showroom. Learn more about consumer technology retail services on the <Link className="text-link" href="/portfolio/tech-and-gear/">TECH &amp; GEAR profile</Link>.
+            This map provides city-level context only; it does not identify a public shop or office address. Learn more about consumer technology retail services on the <Link className="text-link" href="/portfolio/tech-and-gear/">TECH &amp; GEAR profile</Link>.
           </p>
         </div>
         <iframe

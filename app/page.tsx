@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Portfolio from "@/components/Portfolio";
+import { HomePortfolio } from "@/components/HomePortfolio";
+import { ArrowRightIcon, BookOpenIcon } from "@heroicons/react/24/outline";
 import { founderProfile } from "@/content/history";
 import OperatingMap from "@/components/OperatingMap";
 import { corporate, authorityModel } from "@/content/corporate";
@@ -10,33 +11,31 @@ export const metadata = {
 };
 export default function Home() {
   return (
-    <main id="main">
-      <section className="hero">
-        <div className="wrap hero-inner">
-          <div className="hero-copy">
-            <p className="kicker hero-kicker">
-              <span aria-hidden="true" /> Bangladesh · Corporate headquarters
-            </p>
-            <h1>
-              Businesses.
-              <br />
-              <em>Technology.</em>
-              <br />
-              Governance.
-            </h1>
-            <p className="hero-desc">{corporate.operatingIdea}</p>
-            <div className="actions">
-              <Link className="button accent" href="/group">
-                Explore the group
-              </Link>
-              <Link className="button" href="/corporate-profile">
-                Corporate profile
-              </Link>
-            </div>
+    <main id="main" className="home-landing">
+      <section className="home-hero" aria-labelledby="home-title">
+        <img className="home-hero-image" src="/media/homepage/hero.webp"
+          width={2100} height={700} alt="" fetchPriority="high" decoding="async" />
+        <div className="home-hero-shade" aria-hidden="true" />
+        <div className="home-hero-inner">
+          <p className="home-hero-kicker">Bangladesh-focused business ecosystem</p>
+          <h1 id="home-title">{corporate.name}</h1>
+          <p className="home-tagline">Together for a <em>Smarter</em> Tomorrow</p>
+          <p className="home-hero-description">
+            A multi-vertical business ecosystem connecting commerce, technology,
+            creativity and innovation — built in Bangladesh with accountable governance.
+          </p>
+          <div className="home-hero-actions">
+            <Link className="home-cta home-cta-accent" href="#portfolio">
+              Explore Our Portfolio <ArrowRightIcon aria-hidden="true" />
+            </Link>
+            <Link className="home-cta home-cta-outline" href="/corporate-profile">
+              <BookOpenIcon aria-hidden="true" /> Explore Our Vision
+            </Link>
           </div>
-          <OperatingMap />
         </div>
+        <p className="home-hero-credit">Concept illustration · not an actual group office</p>
       </section>
+      <HomePortfolio />
       <section className="structure-band" aria-labelledby="structure-heading">
         <div className="wrap">
           <h2 id="structure-heading">Company structure</h2>
@@ -60,21 +59,6 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </section>
-      <section className="wrap home-section" id="portfolio">
-        <div className="section-head">
-          <div>
-            <p className="kicker">Group portfolio</p>
-            <h2>
-              Our portfolio<span>.</span>
-            </h2>
-          </div>
-          <p>
-            Explore the businesses, developing capabilities and future ventures
-            of TNG GROUP BD.
-          </p>
-        </div>
-        <Portfolio />
       </section>
       <section className="wrap founder-band" aria-labelledby="founder-heading">
         <div>
@@ -114,18 +98,17 @@ export default function Home() {
           </ol>
         </div>
       </section>
-      <section className="wrap home-section">
-        <p className="kicker">Technology · In development</p>
-        <h2>
-          TNG OS<span>.</span>
-        </h2>
-        <p className="lead">
-          TNG OS is being developed as the shared digital operating backbone of
-          the ecosystem.
-        </p>
-        <Link className="button" href="/technology">
-          Explore the architecture
-        </Link>
+      <section className="wrap home-section home-technology-section">
+        <div>
+          <p className="kicker">Technology · In development</p>
+          <h2>TNG OS<span>.</span></h2>
+          <p className="lead">
+            TNG OS is being developed as the shared digital operating backbone of
+            the ecosystem.
+          </p>
+          <Link className="button" href="/technology">Explore the architecture</Link>
+        </div>
+        <OperatingMap />
       </section>
     </main>
   );

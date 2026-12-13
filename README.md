@@ -4,7 +4,7 @@ Next.js 16 / React 19 / TypeScript. GitHub is the canonical source. The public s
 
 ## Develop and review
 
-Use Node 22 or newer. Run `npm ci`, `npm run dev`, then `npm run build` for the Vercel build. Run `TNG_STATIC_EXPORT=1 npm run build` for the private static review copy. `npm audit` checks dependency advisories.
+Use Node 22 or newer. Run `npm ci`, `npm run dev`, then `npm run build` for the Vercel build. Run `TNG_STATIC_EXPORT=1 npm run build` for the Vercel static export and `node scripts/validate-export.mjs` to verify canonical routes, SEO metadata, required sections, media and robots rules. `npm audit` checks dependency advisories.
 
 ## Content and assets
 
@@ -34,4 +34,4 @@ The command sends the brief and public corporate facts to OpenAI. It prints a JS
 
 ## Release
 
-Review changes on the draft PR and inspect the matching Vercel preview. Check desktop and mobile navigation, all entities, print output, canonical URLs, sitemap, headers and accessibility. Record the current production deployment before promotion. After approval, merge through the PR and verify the actual response at https://tng.bd against the approved release. To roll back, restore the recorded known-good Vercel production deployment and revert the release commit through a reviewed GitHub PR.
+Review changes on the draft PR and inspect the matching Vercel preview. Review professional and business claims, the privacy policy and website terms with authorized leadership before production; confirm the terms reflect actual operations. Check desktop and mobile navigation, all entities, print output, canonical URLs, sitemap, headers and accessibility. Record the current production deployment before promotion. After approval, merge through the PR and verify the actual response at https://tng.bd against the approved release. To roll back, restore the recorded known-good Vercel production deployment and revert the release commit through a reviewed GitHub PR.
