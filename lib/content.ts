@@ -76,13 +76,13 @@ const descriptions: Record<string, string> = {
   "/group":
     "Explore TNG BD LTD, the operating brand, technology backbone and strategic arm of TNG GROUP BD.",
   "/technology":
-    "Explore the conceptual architecture of TNG OS, the group’s digital operating backbone in development.",
+    "Explore the proposed technical architecture, workflow controls and human approval model of TNG OS, the group’s digital operating backbone in development.",
   "/governance":
     "Understand evidence requirements, human approval and the controls guiding TNG GROUP BD.",
   "/leadership":
     "Read how MD Shahriar moved from frontline retail in 2015 to founding TECH & GEAR in 2023 and leading TNG GROUP BD from 2025.",
   "/contact":
-    "Contact the office of the founder and CEO of TNG GROUP BD for corporate enquiries.",
+    "Contact the office of the founder and CEO of TNG GROUP BD for corporate, technology, commercial and strategic partnership enquiries.",
   "/corporate-profile":
     "Read or print the TNG GROUP BD corporate profile, portfolio status, leadership and strategic direction.",
   "/portfolio":

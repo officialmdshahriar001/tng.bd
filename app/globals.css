@@ -14,9 +14,9 @@
   --control-border: #729080;
   --text: #0b120f;
   --muted: #4e6155;
-  --accent: #004d26;
-  --accent-hover: #003b1e;
-  --lime: #90c010;
+  --accent: #0a341e;
+  --accent-hover: #051f16;
+  --lime: #8ee52d;
   --sans: "Space Grotesk", Arial, sans-serif;
   --body: Arial, Helvetica, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -1264,3 +1264,21 @@ footer {
 .brand-library { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .brand-library > div { padding: 1rem; border: 1px solid var(--line); }
 .footer-links { flex-wrap: wrap; }
+
+/* Corporate completion: responsive content grids and compact profile details. */
+.timeline-period { font-family: var(--mono); color: var(--accent); }
+.career-timeline li { grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr); }
+.career-timeline p + p { margin-top: .35rem; }
+.architecture-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; gap: 1rem; padding: 0; margin: 1.5rem 0; }
+.architecture-grid li { border: 1px solid var(--line); background: var(--panel); padding: 1.25rem; }
+.architecture-grid h3 { font-size: 1.25rem; margin-bottom: .65rem; }
+.architecture-grid .layer-control { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .75rem; color: var(--muted); font-size: .92rem; }
+.inline-scope { padding-inline-start: 1.1rem; margin: 0; }
+.partnership-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.5rem; }
+.partnership-grid > article { border: 1px solid var(--line); padding: 1.25rem; }
+.partnership-grid h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+.partnership-grid .text-link { display: inline-block; margin-top: .8rem; min-height: 44px; padding-block: .5rem; }
+.identity-swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; margin-block: 1.2rem; }
+.identity-swatches > div { border: 1px solid var(--line); padding: .65rem; }
+.identity-swatch { display: block; height: 3rem; border: 1px solid var(--line); margin-bottom: .5rem; }
+@media (max-width: 640px) { .career-timeline li, .architecture-grid, .partnership-grid { grid-template-columns: minmax(0, 1fr); } }

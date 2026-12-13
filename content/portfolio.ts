@@ -19,7 +19,7 @@ export const records: Brand[] = [
       "Technology services",
       "Physical and digital retail",
     ],
-    tagline: "Where Style Meets Innovation",
+    tagline: "Your Trusted Tech Partner.",
     logo: portfolioArtwork["tech-and-gear"],
   },
   {
@@ -69,7 +69,6 @@ export const records: Brand[] = [
     description:
       "A developing apparel brand for Bangladesh’s urban consumers, with a focus on structured silhouettes, functional details and everyday wear.",
     focus: ["Apparel design", "Lifestyle", "Product development"],
-    tagline: "Engineered Aesthetics. Everyday Utility.",
   },
   {
     slug: "tng-music",

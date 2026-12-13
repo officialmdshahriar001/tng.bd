@@ -5,7 +5,8 @@ import {
   governanceMatrix,
   technologyFlow,
 } from "@/content/corporate";
-import { founderProfile } from "@/content/history";
+import { founderProfile, founderTimeline } from "@/content/history";
+import { architectureLayers, architectureExample, architectureStack } from "@/content/architecture";
 import { PageIntro } from "./Pages";
 import Link from "next/link";
 export function Governance() {
@@ -95,6 +96,26 @@ export function TechPage() {
           ))}
         </ol>
       </div>
+      <section className="profile-block">
+        <h2>Technical architecture</h2>
+        <p className="lead">Proposed system layers and their responsibilities. This is a design overview, not a claim of deployed capability.</p>
+        <ol className="architecture-grid">
+          {architectureLayers.map(({ name, purpose, control }) => <li key={name}>
+            <h3>{name}</h3><p>{purpose}</p>
+            <p className="layer-control"><strong>Control:</strong> {control}</p>
+          </li>)}
+        </ol>
+      </section>
+      <section className="profile-block">
+        <h2>Development technology stack</h2>
+        <p>Selected engineering technologies in the development architecture. Their presence in the design does not establish a live service or production readiness.</p>
+        <dl className="facts">{architectureStack.map(([layer, technology]) => <div key={layer}><dt>{layer}</dt><dd>{technology}</dd></div>)}</dl>
+      </section>
+      <section className="profile-block">
+        <h2>Illustrative workflow: a supplier price change</h2>
+        <ol className="steps">{architectureExample.map(([title, detail]) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}</ol>
+        <p>Production prices, financial commitments and external publishing remain subject to authorized human decisions.</p>
+      </section>
       <div className="profile-block">
         <h2>AI governance architecture</h2>
         <p>
@@ -139,6 +160,16 @@ export function Leadership() {
         <h2>From the shop floor to group leadership</h2>
         {founderProfile.biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         <a className="text-link" href={founderProfile.linkedIn}>MD Shahriar on LinkedIn</a>
+      </section>
+      <section className="profile-block" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">Professional timeline</h2>
+        <p>Selected career milestones from the founder’s professional history. Some roles overlapped; these are not company incorporation dates.</p>
+        <ol className="milestones career-timeline">
+          {founderTimeline.map(({ period, title, organization, detail }) => <li key={period + title}>
+            <span className="timeline-period">{period}</span>
+            <div><h3>{title}</h3><p><strong>{organization}</strong></p><p>{detail}</p></div>
+          </li>)}
+        </ol>
       </section>
       <section className="profile-block">
         <h2>Leadership remit</h2>

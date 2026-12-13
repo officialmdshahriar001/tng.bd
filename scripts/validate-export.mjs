@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const base = "https://tng.bd";
+const routes = [
+  "/", "/group", "/portfolio", "/technology", "/governance", "/leadership",
+  "/corporate-profile", "/contact", "/brand-resources", "/site-information",
+  "/terms", "/updates", ...[
+    "tech-and-gear", "tng-os", "tng-ait", "tng-outfits", "tng-music",
+    "tng-artlab", "tng-foods", "tng-ventures",
+  ].map((slug) => "/portfolio/" + slug),
+];
+const readRoute = (route) => readFileSync(join("out", route, "index.html"), "utf8");
+const sitemap = readFileSync("out/sitemap.xml", "utf8");
+for (const route of routes) {
+  const html = readRoute(route);
+  assert.match(html, /<h1[ >]/i, route + ": main heading");
+  assert.match(html, /<title>[^<]+<\/title>/i, route + ": metadata title");
+  assert.match(html, /name="description" content="[^"]+"/i, route + ": description");
+  const escaped = (base + route).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  assert.match(html, new RegExp('rel="canonical" href="' + escaped + '/?"'), route + ": canonical");
+  assert(sitemap.includes("<loc>" + base + route + "</loc>"), route + ": sitemap");
+}
+assert.match(readRoute("/"), /Concept illustration/);
+assert.match(readRoute("/leadership"), /Professional timeline/);
+assert.match(readRoute("/contact"), /Corporate partnership enquiries/);
+assert.match(readRoute("/technology"), /Technical architecture/);
+assert.match(readRoute("/brand-resources"), /Brand identity guidelines/);
+assert.match(readRoute("/site-information"), /Privacy policy/);
+assert.match(readRoute("/terms"), /Website terms of use/);
+for (const slug of ["tech-and-gear","tng-os","tng-ait-bd","tng-outfits","tng-music","tng-artlab","tng-foods","tng-ventures","hero"]) {
+  assert(existsSync(join("out/media/homepage", slug + ".webp")), "Missing homepage artwork: " + slug);
+}
+const robots = readFileSync("out/robots.txt", "utf8");
+if (process.env.VERCEL_ENV === "preview") {
+  assert.match(robots, /Disallow: \/(?:\r?\n|$)/);
+} else {
+  assert.match(robots, /Allow: \/(?:\r?\n|$)/);
+}
+console.log("Validated " + routes.length + " exported routes, canonical metadata, sitemap, essential sections, homepage media and robots rules.");

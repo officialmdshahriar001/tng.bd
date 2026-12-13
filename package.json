@@ -9,6 +9,7 @@
     "ai:draft": "node --conditions=react-server --experimental-strip-types scripts/draft.mjs"
   },
   "dependencies": {
+    "@heroicons/react": "^2.2.0",
     "next": "16.5.1",
     "react": "19.2.9",
     "react-dom": "19.2.9",

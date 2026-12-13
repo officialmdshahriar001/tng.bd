@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { businessProfiles } from "@/content/business-profiles";
 import { Identity } from "./Identity";
 import type { Brand } from "@/lib/content";
 import { StatusLabel } from "./Portfolio";
 export function BrandProfile({ brand: b }: { brand: Brand }) {
+  const details = businessProfiles[b.slug];
   return (
     <main id="main" className={"wrap detail brand-detail " + b.slug}>
       <p className="breadcrumb">
@@ -40,6 +42,18 @@ export function BrandProfile({ brand: b }: { brand: Brand }) {
           ))}
         </ul>
       </div>
+      {details && <section className="profile-block">
+        <h2>Business profile</h2>
+        <dl className="facts">
+          <div><dt>Audience</dt><dd>{details.audience}</dd></div>
+          <div><dt>{b.status === "OPERATING" ? "Operating scope" : "Intended scope"}</dt><dd><ul className="inline-scope">{details.scope.map(item => <li key={item}>{item}</li>)}</ul></dd></div>
+          <div><dt>Direction</dt><dd>{details.direction}</dd></div>
+        </dl>
+        <div className="actions">
+          {details.link && <Link className="button accent" href={details.link.href}>{details.link.label}</Link>}
+          <Link className="button" href={"/contact#partnerships"}>Corporate enquiries</Link>
+        </div>
+      </section>}
       <Link className="button" href="/portfolio">
         All portfolio entities
       </Link>

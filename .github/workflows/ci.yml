@@ -18,3 +18,7 @@ jobs:
       - name: Check private GPT draft flow offline
         run: node --conditions=react-server --experimental-strip-types --test server/openai.test.mjs
       - run: npm run build
+      - name: Build the Vercel static export
+        run: TNG_STATIC_EXPORT=1 npm run build
+      - name: Validate export routes and SEO
+        run: node scripts/validate-export.mjs
