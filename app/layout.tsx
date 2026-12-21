@@ -28,6 +28,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://cdn.chatzy.ai/icons/5ab07987-b5db-477c-82ff-1287e0883acb"
+        />
+        <script
+          src="https://cdn.chatzy.ai/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c"
+          id="85b730ed-d868-4f41-8647-6061f1b2f654"
+          className="chatzy_widget_script"
+          defer
+        />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content

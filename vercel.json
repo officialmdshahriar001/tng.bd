@@ -39,7 +39,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.openstreetmap.org; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.chatzy.ai/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c; style-src 'self' 'unsafe-inline' https://cdn.chatzy.ai/icons/5ab07987-b5db-477c-82ff-1287e0883acb; img-src 'self' data: https://chatzy-kb-store.s3.amazonaws.com/icons/; media-src 'self' https://chatzy-kb-store.s3.amazonaws.com/icons/message_pop_sound.mp3; font-src 'self'; connect-src 'self' https://api.chatzy.ai/get_bot_interface; frame-src https://www.openstreetmap.org https://app.chatzy.ai/chatbot-iframe/85b730ed-d868-4f41-8647-6061f1b2f654; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
         },
         {
           "key": "X-DNS-Prefetch-Control",
