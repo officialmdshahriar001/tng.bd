@@ -7,7 +7,7 @@ import { corporate, authorityModel } from "@/content/corporate";
 import { pageMeta } from "@/lib/content";
 export const metadata = {
   ...pageMeta(corporate.name, "/"),
-  title: { absolute: corporate.name },
+  title: { absolute: "TNG GROUP BD | Commerce, Technology and Governance in Bangladesh" },
 };
 export default function Home() {
   return (
@@ -19,7 +19,7 @@ export default function Home() {
         <div className="home-hero-inner">
           <p className="home-hero-kicker">Bangladesh-focused business ecosystem</p>
           <h1 id="home-title">{corporate.name}</h1>
-          <p className="home-tagline">Together for a <em>Smarter</em> Tomorrow</p>
+          <p className="home-tagline">TOGETHER FOR A <em>SMARTER</em> TOMORROW</p>
           <p className="home-hero-description">
             A multi-vertical business ecosystem connecting commerce, technology,
             creativity and innovation — built in Bangladesh with accountable governance.

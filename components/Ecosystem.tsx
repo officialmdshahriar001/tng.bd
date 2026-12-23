@@ -15,7 +15,7 @@ export function Ecosystem() {
   return (
     <section aria-label="Clickable ecosystem map" className="map-groups">
       <div className="map-tier">
-        <h3>Group identity</h3>
+        <h2>Group identity</h2>
         <div>
           <Link href="/corporate-profile">
             <Identity
@@ -27,15 +27,15 @@ export function Ecosystem() {
         </div>
       </div>
       <div className="map-tier">
-        <h3>Corporate foundation</h3>
+        <h2>Corporate foundation</h2>
         <div>
           <a href="#foundation">TNG BD LTD</a>
-          <span className="asset-placeholder">Logo pending</span>
+
         </div>
       </div>
       {tiers.map((t) => (
         <div key={t.name} className="map-tier">
-          <h3>{t.name}</h3>
+          <h2>{t.name}</h2>
           <div>
             {t.slugs.map((slug) => {
               const b = brands.find((x) => x.slug === slug)!;

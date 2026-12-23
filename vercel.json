@@ -2,6 +2,17 @@
   "framework": null,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.tng.bd"
+        }
+      ],
+      "destination": "https://tng.bd/:path*",
+      "permanent": true
+    },
+    {
       "source": "/brands/",
       "destination": "/portfolio/",
       "permanent": true
@@ -46,9 +57,27 @@
           "value": "off"
         }
       ]
+    },
+    {
+      "source": "/_next/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     }
   ],
-  "buildCommand": "TNG_STATIC_EXPORT=1 npm run build",
+  "buildCommand": "NEXT_PUBLIC_EXPORT_MEDIA=1 TNG_STATIC_EXPORT=1 npm run build && node scripts/display.mjs",
   "outputDirectory": "out",
   "trailingSlash": true
 }

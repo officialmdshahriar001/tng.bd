@@ -804,7 +804,7 @@ td {
 .map-tier:last-child {
   border: 0;
 }
-.map-tier h3 {
+.detail .map-tier h2 {
   font-size: 1.2rem;
 }
 .map-tier > div {
@@ -838,13 +838,13 @@ footer {
   margin-top: 0.35rem;
 }
 [data-brand="tech-and-gear"] { --brand-accent: #006030; }
-[data-brand="tng-outfits"] { --brand-accent: #96bf1c; }
+[data-brand="tng-outfits"] { --brand-accent: #0A341E; }
 [data-brand="tng-os"] { --brand-accent: #59af24; }
-[data-brand="tng-ait-bd"] { --brand-accent: #007d98; }
+[data-brand="tng-ait-bd"] { --brand-accent: #0A341E; }
 [data-brand="tng-music"] { --brand-accent: #171419; }
 [data-brand="tng-artlab"] { --brand-accent: #26883b; }
-[data-brand="tng-foods"] { --brand-accent: #81b338; }
-[data-brand="tng-ventures"] { --brand-accent: #c2a35e; }
+[data-brand="tng-foods"] { --brand-accent: #0A341E; }
+[data-brand="tng-ventures"] { --brand-accent: #0A341E; }
 .brand-detail .brand-intro {
   border-left: 3px solid var(--brand-accent, var(--accent));
   padding-left: 1.2rem;
@@ -1290,3 +1290,19 @@ footer {
 .identity-swatches > div { border: 1px solid var(--line); padding: .65rem; }
 .identity-swatch { display: block; height: 3rem; border: 1px solid var(--line); margin-bottom: .5rem; }
 @media (max-width: 640px) { .career-timeline li, .architecture-grid, .partnership-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.footer-links a, .brand-library a, .layer-controls button, .menu-toggle { min-height: 44px; }
+.footer-links a, .brand-library a { display: inline-flex; align-items: center; }
+.brand-library details summary { padding: .8rem 0; }
+.brand-library details a { margin-right: 1rem; }
+@media(max-width:760px) {
+  .diagram-stage .layer-controls { position: static; width: 100%; height: auto; grid-template-rows: none; grid-template-columns: 1fr 1fr; gap: .25rem; }
+  .layer-controls button { padding-inline: .55rem; border: 1px solid var(--line); }
+  .footer-inner { flex-wrap: wrap; gap: 1rem; }
+}
+[data-brand="tng-outfits"] .brand-intro { background: #f7f6f2; color: #111214; padding: 1rem; }
+.enquiry { display:grid; gap:1rem; max-width:42rem; margin:1rem 0; }
+.enquiry label { display:grid; gap:.3rem; }
+.enquiry input,.enquiry textarea { padding:.8rem; font:inherit; width:100%; border:1px solid var(--control-border); }
+
+.enquiry,.enquiry label{display:grid;gap:.75rem}.enquiry{max-width:40rem;margin:2rem 0}.enquiry :is(input,textarea){padding:.85rem;font:inherit;border:1px solid #63766a;border-radius:6px;width:100%;min-width:0}.brand-library summary,.brand-library details a{display:flex;align-items:center;min-height:44px;cursor:pointer}.brand-library summary:before{content:"+ ";margin-right:.5rem}.brand-library details[open] summary:before{content:"−"}

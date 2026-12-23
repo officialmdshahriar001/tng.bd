@@ -51,24 +51,27 @@ export function portfolioPath(slug: string) {
   return "/portfolio/" + (slug === "tng-ait-bd" ? "tng-ait" : slug);
 }
 export function pageMeta(title: string, path: string, description?: string) {
+  const canonical = path.endsWith("/") ? path : path + "/";
+  const brand = brands.find(item => portfolioPath(item.slug) === path);
+  const image = brand ? `/media/homepage/${brand.slug}.webp` : "/media/corporate-preview.jpg";
   const summary = description ?? descriptions[path] ?? corporate.positioning;
   return {
     title,
     description: summary,
-    alternates: { canonical: path },
+    alternates: { canonical },
     openGraph: {
       title,
       description: summary,
-      url: path,
+      url: canonical,
       siteName: corporate.name,
       type: "website" as const,
-      images: ["/media/corporate-preview.jpg"],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image" as const,
       title,
       description: summary,
-      images: ["/media/corporate-preview.jpg"],
+      images: [image],
     },
   };
 }
