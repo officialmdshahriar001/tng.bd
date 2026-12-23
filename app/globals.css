@@ -1306,3 +1306,12 @@ footer {
 .enquiry input,.enquiry textarea { padding:.8rem; font:inherit; width:100%; border:1px solid var(--control-border); }
 
 .enquiry,.enquiry label{display:grid;gap:.75rem}.enquiry{max-width:40rem;margin:2rem 0}.enquiry :is(input,textarea){padding:.85rem;font:inherit;border:1px solid #63766a;border-radius:6px;width:100%;min-width:0}.brand-library summary,.brand-library details a{display:flex;align-items:center;min-height:44px;cursor:pointer}.brand-library summary:before{content:"+ ";margin-right:.5rem}.brand-library details[open] summary:before{content:"−"}
+
+@media (max-width: 1024px) {
+  .nav a, .site-name, .filters button, .breadcrumb a, .contact-map-credit a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .nav.open { max-height: calc(100dvh - 68px); overflow-y: auto; }
+}

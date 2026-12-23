@@ -34,7 +34,7 @@ export default function Portfolio() {
         ))}
       </div>
       <span className="sr" aria-live="polite">
-        {visible.length} entities
+        {visible.length} {visible.length === 1 ? "entity" : "entities"}
       </span>
       <div className="records">
         {visible.map((b) => (
