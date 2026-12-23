@@ -20,7 +20,7 @@ for (const route of routes) {
   assert.match(html, /name="description" content="[^"]+"/i, route + ": description");
   const escaped = (base + route).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   assert.match(html, new RegExp('rel="canonical" href="' + escaped + '/?"'), route + ": canonical");
-  assert(sitemap.includes("<loc>" + base + route + "</loc>"), route + ": sitemap");
+  assert(sitemap.includes("<loc>" + base + route + (route === "/" ? "" : "/") + "</loc>"), route + ": sitemap");
 }
 assert.match(readRoute("/"), /Concept illustration/);
 assert.match(readRoute("/leadership"), /Professional timeline/);
@@ -34,8 +34,9 @@ for (const slug of ["tech-and-gear","tng-os","tng-ait-bd","tng-outfits","tng-mus
 }
 for (const route of routes.filter(path => path.startsWith("/portfolio/"))) {
   const slug = route === "/portfolio/tng-ait" ? "tng-ait-bd" : route.split("/").pop();
-  const master = "/media/brands/" + slug + ".webp";
-  const card = slug === "tech-and-gear" ? master : "/media/brands/cards/" + slug + ".webp";
+  const vector = ["tng-ait-bd","tng-outfits","tng-foods","tng-ventures"].includes(slug);
+  const master = "/media/brands/" + slug + (vector ? ".svg" : ".webp");
+  const card = vector ? master.replace(".svg","-compact.svg") : slug === "tech-and-gear" ? master : "/media/brands/cards/" + slug + ".webp";
   assert(existsSync(join("out", master)) && existsSync(join("out", card)), slug + ": missing artwork");
   for (const list of ["/", "/portfolio", "/brand-resources", "/group"]) {
     assert(readRoute(list).includes('src="' + card + '"'), list + ": missing card logo for " + slug);
@@ -43,6 +44,8 @@ for (const route of routes.filter(path => path.startsWith("/portfolio/"))) {
   assert(readRoute(route).includes('src="' + master + '"'), slug + ": profile artwork");
   assert(readRoute("/brand-resources").includes('href="' + master + '"'), slug + ": download");
 }
+assert(!readRoute("/").includes('<script src="https://cdn.chatzy.ai/'));
+assert(readRoute("/contact").includes('tel:+8801836314795'));
 const robots = readFileSync("out/robots.txt", "utf8");
 if (process.env.VERCEL_ENV === "preview") {
   assert.match(robots, /Disallow: \/(?:\r?\n|$)/);
