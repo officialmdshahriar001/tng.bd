@@ -26,6 +26,7 @@ export function BrandProfile({ brand: b }: { brand: Brand }) {
           <span className="asset-placeholder">Official logo pending</span>
         )}
       </div>
+      {b.slug === "tech-and-gear" && <section className="profile-block"><h2>TECH &amp; GEAR customer support</h2><p>For product availability, orders and service, call <a className="text-link" href="tel:+8801836314795">01836314795</a> or email <a className="text-link" href="mailto:techandgear.ltd@gmail.com">techandgear.ltd@gmail.com</a>.</p></section>}
       <div className="profile-block">
         <h2>{b.tagline || "Portfolio role"}</h2>
         <p>{b.description}</p>

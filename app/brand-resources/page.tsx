@@ -1,3 +1,4 @@
+import { Downloads } from "@/components/Actions";
 import { PageIntro } from "@/components/Pages";
 import { Identity } from "@/components/Identity";
 import { groupArtwork } from "@/content/identity";
@@ -14,16 +15,16 @@ export default function BrandResources() {
     <section className="profile-block"><h2>Identity hierarchy</h2>
       <dl className="facts">
         <div><dt>Public group identity</dt><dd>TNG GROUP BD</dd></div>
-        <div><dt>Corporate entity</dt><dd>TNG BD LTD</dd></div>
+        <div><dt>Corporate entity</dt><dd>TNG BD LTD (text only)</dd></div>
         <div><dt>Master tagline</dt><dd>Together for a Smarter Tomorrow</dd></div>
         <div><dt>Portfolio businesses</dt><dd>Use each approved brand name and descriptor; do not assign the group tagline to a sub-brand lockup.</dd></div>
       </dl>
     </section>
-    <section className="profile-block"><h2>Approved artwork</h2>
+    <section className="profile-block"><h2>Brand artwork</h2>
       <p>Use the original marks with their colours, aspect ratios and lettering intact. Leave clear space around each mark; do not redraw, stretch, recolour or add unapproved effects. Placement must retain legibility and contrast.</p>
       <div className="brand-library">{assets.map(({ name, logo }) => <div key={name}>
         {logo ? <><Identity artwork={logo} className="record-logo" alt={name} compact lazy />
-        <a className="text-link" href={logo.src} download>Download {name} artwork</a></> :
+        <a className="text-link" href={process.env.NEXT_PUBLIC_EXPORT_MEDIA === "1" ? logo.src.replace("tng-artlab.webp","tng-artlab-original.webp") : logo.src} download>Download {name} artwork</a><Downloads src={logo.src}/></> :
         <><strong>{name}</strong><p>Official logo pending. Use the approved brand name as text.</p></>}
       </div>)}</div>
     </section>

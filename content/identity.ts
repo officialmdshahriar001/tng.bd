@@ -18,6 +18,9 @@ export const groupSymbol: Artwork = {
 };
 
 function portfolioMark(slug: string, width: number, height: number): Artwork {
+  if (["tng-ait-bd", "tng-foods", "tng-outfits", "tng-ventures"].includes(slug)) {
+    return { src: `/media/brands/${slug}.svg`, cardSrc: `/media/brands/${slug}-compact.svg`, width: 860, height: 260 };
+  }
   const src = `/media/brands/${slug}.webp`;
   return {
     src, width, height,

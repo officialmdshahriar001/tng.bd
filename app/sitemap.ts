@@ -9,5 +9,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/site-information",
     "/terms",
     ...brands.map((b) => portfolioPath(b.slug)),
-  ].map((path) => ({ url: origin + path }));
+  ].map((path) => ({ url: origin + (path.endsWith('/') ? path : path + '/') }));
 }

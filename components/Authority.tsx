@@ -134,7 +134,7 @@ export function TechPage() {
       <section className="profile-block">
         <h2>One workflow in the website repository</h2>
         <p>The corporate website includes a private drafting command. It gives the configured AI provider a brief and approved portfolio records, then returns draft text and references for a human reviewer. The public repository documents the command and includes an offline test of its review boundary.</p>
-        <a className="text-link" href="https://github.com/officialmdshahriar001/tng.bd#private-gpt-drafting">Read the drafting workflow and its limits</a>
+        <a className="text-link" href="/governance/">Review the human approval process</a>
       </section>
       <div className="profile-block">
         <h2>Future business layer</h2>

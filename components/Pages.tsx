@@ -1,3 +1,4 @@
+import { Enquiry } from "./Actions";
 import Link from "next/link";
 import { brands, contact, governance } from "@/lib/content";
 import { corporate } from "@/content/corporate";
@@ -193,7 +194,7 @@ export function Contact() {
         </p>
       </div>
       <section className="profile-block" id="partnerships">
-        <h2>Corporate partnership enquiries</h2>
+        <h2>Corporate enquiries</h2><Enquiry address={contact}/></section><section className="profile-block"><h2>TECH &amp; GEAR customer support</h2><p>For product availability, orders and service, call <a className="text-link" href="tel:+8801836314795">01836314795</a> or email <a className="text-link" href="mailto:techandgear.ltd@gmail.com">techandgear.ltd@gmail.com</a>.</p></section><section className="profile-block"><h2>Corporate partnership enquiries</h2>
         <p>Choose the subject closest to your proposal. Each option opens your email application with a prepared subject and enquiry outline; no message is sent by this site.</p>
         <div className="partnership-grid">
           {[
@@ -222,13 +223,13 @@ export function Contact() {
             TECH &amp; GEAR in Dhaka
           </h2>
           <p style={{ maxWidth: "42rem" }}>
-            This map provides city-level context only; it does not identify a public shop or office address. Learn more about consumer technology retail services on the <Link className="text-link" href="/portfolio/tech-and-gear/">TECH &amp; GEAR profile</Link>.
+            The main office is in Sreenagar, Munshiganj. This map shows Dhaka for retail context and provides city-level context only; it does not identify a public shop or office address. Learn more about consumer technology retail services on the <Link className="text-link" href="/portfolio/tech-and-gear/">TECH &amp; GEAR profile</Link>.
           </p>
         </div>
         <iframe
           title="OpenStreetMap view of Dhaka, Bangladesh"
           src="https://www.openstreetmap.org/export/embed.html?bbox=90.305%2C23.69%2C90.47%2C23.86&layer=mapnik"
-          loading="lazy"
+          loading="eager"
           referrerPolicy="no-referrer"
           allowFullScreen
           style={{
