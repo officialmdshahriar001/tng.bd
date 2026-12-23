@@ -16,7 +16,7 @@ export const founderProfile = {
 // Professional milestones use years from the founder-supplied resume.
 export const founderTimeline = [
   { period: "2015–2018", title: "Retail sales", organization: "KGN SHAREE Bitan", detail: "Frontline sales, product presentation and customer assistance." },
-  { period: "2018–2020", title: "Shop management", organization: "Jilani Fabrics", detail: "Customer service, sales coordination and day-to-day retail operations." },
+  { period: "Started in 2018", title: "Shop management", organization: "Jilani Fabrics", detail: "Customer service, sales coordination and day-to-day retail operations." },
   { period: "2020–2024", title: "Sales and marketing management", organization: "KRY International", detail: "Commercial and marketing management, alongside the transition into entrepreneurship." },
   { period: "2021", title: "Bachelor of Business Administration", organization: "The Millennium University, Dhaka", detail: "Business administration studies completed." },
   { period: "2023 onward", title: "Founder", organization: "TECH & GEAR", detail: "Founded the consumer technology retail business in Dhaka." },
