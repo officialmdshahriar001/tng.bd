@@ -6,7 +6,7 @@ export default function SiteInformation() {
   return <main id="main" className="wrap detail">
     <PageIntro label="Website information" title="Privacy policy.">This notice describes how this corporate website works and how enquiries are handled. It applies to tng.bd, not separate portfolio websites.</PageIntro>
     <section className="profile-block"><h2>Visits, cookies and maps</h2>
-      <p>Vercel serves the website and receives technical information needed to deliver a page, including the requested URL and the visitor’s IP address. The current corporate application has no enabled analytics provider or analytics cookies. Hosting and linked external services may process technical data under their own policies.</p>
+      <p>Vercel serves the website and receives technical information needed to deliver a page, including the requested URL and the visitor’s IP address. Optional Vercel Web Analytics starts only if you choose Allow analytics in the footer. It measures page views until you reload or leave the site. Stop analytics & reload ends collection and resets your choice. Do Not Track and Global Privacy Control prevent activation. The site sends page paths without query strings or fragments. Vercel may process referrer, browser, device and approximate location information. This feature sets no analytics cookies. Hosting and linked external services may process technical data under their own policies.</p>
       <p>Loading the Dhaka map on the Contact page connects your browser to OpenStreetMap. Its services handle that request under their own privacy policy.</p>
       <a className="text-link" href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>
     </section>
