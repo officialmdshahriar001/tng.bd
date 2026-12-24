@@ -68,6 +68,7 @@ export function Footer() {
         </div>
         <div className="footer-links">
           <ChatLauncher />
+          <PageviewChoice />
           <Link href="/corporate-profile">Corporate Profile</Link>
           <Link href="/updates/">Updates</Link>
           <Link href="/brand-resources/">Brand resources</Link>
@@ -105,4 +106,45 @@ function ChatLauncher() {
   return <button className="button" onClick={loadChat} disabled={state === "loading"}>
     {state === "loading" ? "Loading chat…" : state === "error" ? "Retry chat" : "Open chat"}
   </button>;
+}
+
+function PageviewChoice() {
+  const [status, setStatus] = useState("off");
+  function toggle() {
+    if (status === "on") {
+      location.reload();
+      return;
+    }
+    if (navigator.doNotTrack === "1" ||
+        (navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl) {
+      setStatus("blocked");
+      return;
+    }
+    setStatus("loading");
+    const script = document.createElement("script");
+    script.src = "/_vercel/insights/script.js";
+    script.referrerPolicy = "no-referrer";
+    script.dataset.disableAutoTrack = "1";
+    script.onerror = () => { script.remove(); setStatus("error"); };
+    script.onload = () => {
+      const va = (window as Window & {va?: (type: string, data: unknown) => void}).va;
+      if (!va) { setStatus("error"); return; }
+      va("beforeSend", (event: {type: string; url: string}) => {
+        if (event.type !== "pageview") return null;
+        return {...event, url: location.origin + location.pathname};
+      });
+      const view = () => va("pageview", {path: location.pathname});
+      view();
+      window.addEventListener("tng-page", view);
+      setStatus("on");
+    };
+    document.head.appendChild(script);
+  }
+  return <div style={{maxWidth:"14rem"}}>
+    <button className="button" disabled={status === "loading" || status === "blocked"} onClick={toggle}>
+      {status === "on" ? "Stop analytics & reload" : status === "blocked" ? "Privacy signal respected" :
+        status === "loading" ? "Loading…" : status === "error" ? "Retry analytics" : "Allow analytics"}
+    </button>
+    <p>Optional Vercel page counts until reload. <Link href="/site-information/">Privacy details</Link></p>
+  </div>;
 }

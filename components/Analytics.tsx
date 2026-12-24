@@ -5,6 +5,7 @@ import { track } from "@/lib/analytics";
 export function Analytics() {
   const path = usePathname().replace(/\/$/, "") || "/";
   useEffect(() => {
+    window.dispatchEvent(new Event("tng-page"));
     if (path.startsWith("/portfolio") || path.startsWith("/brands/"))
       track("portfolio_view");
     if (path === "/corporate-profile" || path === "/profile")
