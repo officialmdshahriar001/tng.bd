@@ -11,6 +11,7 @@ export default function SiteInformation() {
       <a className="text-link" href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation privacy policy</a>
     </section>
     <section className="profile-block"><h2>Email enquiries and information you provide</h2>
+      {process.env.NEXT_PUBLIC_LEAD_INTAKE==="1" && <p>When you select Send enquiry, we store your name, email address, topic and message for internal review and follow-up. We record review decisions and use temporary coded email and network identifiers to limit abuse. Internal alerts contain a reference only. You can request correction or deletion by emailing {contact}.</p>}
       <p>Email links open your email application. When you send a message, the recipient receives your address and the information you include so they can respond. Provide only information relevant to your enquiry. Please do not include passwords, payment details or confidential documents in an initial message. Send privacy questions, including requests to review or correct information you provided, to <a className="text-link" href={"mailto:" + contact}>{contact}</a>.</p>
     </section>
     <section className="profile-block"><h2>Using portfolio information</h2>
